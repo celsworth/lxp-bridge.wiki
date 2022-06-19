@@ -33,6 +33,6 @@ The next time I saw any behaviour related to this was a few hours later:
 [2022-06-16T11:19:24.632 DEBUG lxp_bridge::coordinator] RX: TranslatedData(TranslatedData { datalog: XXXXXXXXXX, device_function: ReadHold, inverter: XXXXXXXXXX, register: 12, values: [22, 6, 16, 11, 19, 8] })
 ```
 
-So now at 11:19:24 the inverter thinks the time is 11:19:08. Still not great, but an improvement on the 2 minutes differential from before. I dare say they set it more accurately than this but its just drifted again in the time since.
+So now at 11:19:24 the inverter thinks the time is 11:19:08. Still not great, but an improvement on the 2 minutes differential from before. I dare say they set it more accurately than this but its just drifted again in the time since. A bit odd that previously the inverter was running fast and now it seems to be running slow.
 
 TODO: a future version of lxp-bridge will add clock synchronization of its own, at settable intervals
