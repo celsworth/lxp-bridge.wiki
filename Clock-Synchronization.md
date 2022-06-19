@@ -1,5 +1,3 @@
-# Clock Synchronization
-
 The inverter obviously has its own internal clock and keeping that synced to the real time is important if you're using the built-in scheduling to enable/disable AC Charge etc.
 
 Unfortunately my inverter actually seems pretty crap at keeping the time and I've noticed it drift quite a lot, in the order of drifting by seconds in every hour.
