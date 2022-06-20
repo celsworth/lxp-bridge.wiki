@@ -35,4 +35,4 @@ The next time I saw any behaviour related to this was a few hours later:
 
 So now at 11:19:24 the inverter thinks the time is 11:19:08. Still not great, but an improvement on the 2 minutes differential from before. I dare say they set it more accurately than this but its just drifted again in the time since. A bit odd that previously the inverter was running fast and now it seems to be running slow.
 
-TODO: a future version of lxp-bridge will add clock synchronization of its own, at settable intervals
+From v0.7.0, lxp-bridge can synchronize the time on the inverter to your local clock, but this is disabled by default for now. See the `scheduler` section in the example config for obvious clues on how to enable it; the `cron` line is standard cron syntax (the default being every day at midnight local time).
