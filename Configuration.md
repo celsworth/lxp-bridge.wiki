@@ -74,7 +74,36 @@ As newer tables/columns are added, newer versions of lxp-bridge will keep the sc
 
 ## mqtt
 
-TODO
+```yaml
+mqtt:
+  enabled: true
+  host: localhost
+  port: 1883
+  username:
+  password:
+  namespace: lxp
+  homeassistant:
+    enabled: true
+    prefix: homeassistant
+    sensors: all # or e_pv_all,v_bat,soc etc
+```
+
+Configuration of your MQTT broker. This is not an array; only one MQTT broker is supported.
+
+* **enabled**: _boolean_; defaults to `true` if not present  
+  Whether to connect to the MQTT broker. If this is `false` then lxp-bridge will not connect to MQTT.
+* **host**: _IP or host_  
+  IP of MQTT broker on your LAN.
+* **port**: _integer_; defaults to 1883 if not present  
+  Port of MQTT broker on your LAN.
+* **username**: _string_; optional  
+  Username to connect to MQTT broker with, if required.
+* **password**: _string_; optional  
+  Password to connect to MQTT broker with, if required.
+* **namespace**: _string_; defaults to `lxp` if not present  
+  The first element of the MQTT topic; this can be used to isolate multiple lxp-bridge instances, but generally can be left alone as `lxp`.
+
+
 
 ## influx
 
