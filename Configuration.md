@@ -22,9 +22,9 @@ This is an array of inverters to connect to. It's an array as some people have m
   IP of your inverter on your LAN
 * **port**: _integer_  
   Port of your inverter on your LAN
-* **serial**: _string_
+* **serial**: _string_  
   Your inverter's serial number. See below
-* **datalog**: _string_
+* **datalog**: _string_  
   Your datalogger's serial number. See below
 * **heartbeats**: _boolean_; defaults to `false` if not present  
   Whether to respond to heartbeats sent by the inverter. See below
