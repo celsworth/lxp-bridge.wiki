@@ -17,17 +17,17 @@ inverters:
 This is an array of inverters to connect to. It's an array as some people have multiple inverters (you can configure them in parallel). It's fine to have only one entry here, as shown above.
 
 * **enabled**: _boolean_; defaults to `true` if not present  
-  Whether to connect to the inverter. If this is `false` then lxp-bridge will ignore the entry and not attempt connection to this inverter
+  Whether to connect to the inverter. If this is `false` then lxp-bridge will ignore the entry and not attempt connection to this inverter.
 * **host**: _IP or host_  
-  IP of your inverter on your LAN
+  IP of your inverter on your LAN.
 * **port**: _integer_  
-  Port of your inverter on your LAN
+  Port of your inverter on your LAN.
 * **serial**: _string_  
-  Your inverter's serial number. See below
+  Your inverter's serial number. See below.
 * **datalog**: _string_  
-  Your datalogger's serial number. See below
+  Your datalogger's serial number. See below.
 * **heartbeats**: _boolean_; defaults to `false` if not present  
-  Whether to respond to heartbeats sent by the inverter. See below
+  Whether to respond to heartbeats sent by the inverter. See below.
 
 ### Serial Numbers
 
@@ -49,4 +49,37 @@ However, if you don't want to connect to, or can't connect to their servers, you
 This is disabled by default because I'm not sure how the inverter will respond to getting two heartbeats, so you probably only want to enable this if a) Luxpower disappear and have no servers for you to connect to or b) you explicitly prevent your inverter from connecting to Luxpower, because they're in China.
 
 
-TODO: everything else :p
+## databases
+
+```yaml
+databases:
+- enabled: false
+  url: postgres://user:pass@localhost/lxp
+- enabled: true
+  url: mysql://user:pass@localhost/lxp
+- enabled: false
+  url: sqlite://lxp.db
+```
+
+This is an array of databases to log power data to. Postgres, MySQL, and SQLite are supported, as shown above.
+
+* **enabled**: _boolean_; defaults to `true` if not present  
+  Whether to log to this database. If this is `false` then lxp-bridge will ignore the entry and not use this database configuration.
+* **url**: _string_  
+  The database URI; see examples above for how to format these.
+
+lxp-bridge will not create the database for you; you need to do that and grant the user full write permissions to it. Once the database is created and lxp-bridge is started, it will create the necessary tables (currently just an `inputs` table). You can see the queries that will be run to create the tables inside https://github.com/celsworth/lxp-bridge/tree/master/db/migrations
+
+As newer tables/columns are added, newer versions of lxp-bridge will keep the schema up to date automatically when restarted, via new files being added with new queries in these migration directories.
+
+## mqtt
+
+TODO
+
+## influx
+
+TODO
+
+## scheduler
+
+TODO
