@@ -1,5 +1,3 @@
-# FAQ
-
 ## I'm seeing power/energy flow readings coming out of the inverter, but controlling it does not work?
 
 This is probably an incorrect inverter serial number / datalog serial number in the configuration. These are required to *send* data to the inverter, but are irrelevant for just listening to the inverter.
