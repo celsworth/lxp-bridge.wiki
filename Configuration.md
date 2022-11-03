@@ -115,6 +115,19 @@ influx:
   database: lxp
 ```
 
+Configuration of your Influx database. This is not an array; only one database is supported.
+
+* **enabled**: _boolean_; defaults to `true` if not present  
+  Whether to store power data in InfluxDB. If this is `false` then lxp-bridge will not use InfluxDB.
+* **url**: _string_  
+  The URL to your InfluxDB server; as shown in the example this should include a port.
+* **username**: _string_; optional  
+  Username to connect to InfluxDB with, if required.
+* **password**: _string_; optional  
+  Password to connect to InfluxDB with, if required.
+* **database**: _string_  
+  The database to store power data in; lxp-bridge will create an `inputs` measurement in this database.
+
 
 ## scheduler
 
