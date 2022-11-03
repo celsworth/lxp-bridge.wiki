@@ -21,7 +21,7 @@ If you're not a Docker fan, you can also compile it from source:
      ```
      git clone https://github.com/celsworth/lxp-bridge.git
      cd lxp-bridge
-     sudo apt-get install pkg-config libssl-dev - or equivalent for your distribution
+     sudo apt-get install pkg-config libssl-dev # or equivalent for your distribution
      cargo build
      sudo cp target/debug/lxp-bridge /usr/local/bin/lxp-bridge
      sudo mkdir /etc/lxp-bridge
