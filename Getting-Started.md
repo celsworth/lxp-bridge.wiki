@@ -2,6 +2,9 @@
 
 The recommended way to use lxp-bridge is with Docker. Images are provided on [Docker Hub](https://hub.docker.com/r/celsworth/lxp-bridge).
 
+  * the `latest` tag is the latest release. Note that we haven't hit v1.0 yet so every release is considered a pre-release and subject to breaking changes in subsequent releases.
+  * the `dev` tag is a build of the current HEAD. You should probably only use this if you want to test the very latest unreleased changes.
+
   1. Create a `config.yaml` by copying config.yaml.example from this repo and editing it. [TODO: details of what everything in config means]
   1. Start the container, using one of the following
      1. Either run docker directly with something like:
