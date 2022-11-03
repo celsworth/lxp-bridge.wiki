@@ -66,6 +66,8 @@ This is an array of databases to log power data to. Postgres, MySQL, and SQLite 
 * **url**: _string_  
   The database URI; see examples above for how to format these.
 
+In the examples above, the username is `user`, the password is `pass`, the database host is `localhost`, and the database name is `lxp`; except for SQLite which only needs a database filename, which here is `lxp.db`.
+
 lxp-bridge will not create the database for you; you need to do that and grant the user full write permissions to it. Once the database is created and lxp-bridge is started, it will create the necessary tables (currently just an `inputs` table). You can see the queries that will be run to create the tables inside https://github.com/celsworth/lxp-bridge/tree/master/db/migrations
 
 As newer tables/columns are added, newer versions of lxp-bridge will keep the schema up to date automatically when restarted, via new files being added with new queries in these migration directories.
