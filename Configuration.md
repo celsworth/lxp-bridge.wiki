@@ -17,17 +17,17 @@ inverters:
 This is an array of inverters to connect to. It's an array as some people have multiple inverters (you can configure them in parallel). It's fine to have only one entry here, as shown above.
 
 * **enabled**: _boolean_; defaults to `true` if not present  
-  Whether to connect to the inverter. If this is `false` then lxp-bridge will ignore the entry and not attempt connection to this inverter.
+  Whether to connect to the inverter. If this is `false` then lxp-bridge will ignore the entry and not attempt connection to this inverter
 * **host**: _IP or host_  
   IP of your inverter on your LAN
 * **port**: _integer_  
   Port of your inverter on your LAN
 * **serial**: _string_
-  Your inverter's serial number. See below.
+  Your inverter's serial number. See below
 * **datalog**: _string_
-  Your datalogger's serial number. See below.
-* **heartbeats**: _boolean_; defaults to `false` if not present
-  Whether to respond to heartbeats sent by the inverter. See below.
+  Your datalogger's serial number. See below
+* **heartbeats**: _boolean_; defaults to `false` if not present  
+  Whether to respond to heartbeats sent by the inverter. See below
 
 ### Serial Numbers
 
