@@ -1,0 +1,5 @@
+* [[Home]]
+* [[Getting Started|Getting-Started]]
+  * [[Inverter Setup|Inverter-Setup]]
+* [[Configuration]]
+* [[FAQ]]
