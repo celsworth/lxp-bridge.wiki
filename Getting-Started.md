@@ -19,24 +19,25 @@ The recommended way to use lxp-bridge is with Docker. Images are provided on [Do
 
 If you're not a Docker fan, you can also compile it from source:
 
+  1. Install pre-requisites
+     ```bash
+     sudo apt-get install pkg-config libssl-dev # or equivalent for your distribution
   1. [Install Rust](https://www.rust-lang.org/tools/install)
   1. Build and "install" lxp-bridge:
      ```bash
      git clone https://github.com/celsworth/lxp-bridge.git
      cd lxp-bridge
-     sudo apt-get install pkg-config libssl-dev # or equivalent for your distribution
      cargo build
      sudo cp target/debug/lxp-bridge /usr/local/bin/lxp-bridge
+  1. Edit /etc/lxp-bridge/config.yaml to suit your configuration; see [[Configuration]]. You can start by copying the example into the correct place:
+     ```bash
      sudo mkdir /etc/lxp-bridge
      sudo cp config.yaml.example /etc/lxp-bridge/config.yaml
-     ```
-  1. Edit /etc/lxp-bridge/config.yaml to suit your configuration; see [[Configuration]].
   1. Use [systemd/lxp-bridge.service](systemd/lxp-bridge.service) to get it running:
      ```bash
      sudo cp systemd/lxp-bridge.service /etc/systemd/system
      sudo systemctl daemon-reload
      sudo systemctl start lxp-bridge
-     ```
 
 # Inverter Setup
 
