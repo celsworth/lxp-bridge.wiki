@@ -16,9 +16,12 @@ inverters:
 
 This is an array of inverters to connect to. It's an array as some people have multiple inverters (you can configure them in parallel). It's fine to have only one entry here, as shown above.
 
-### enabled: boolean; defaults to `true` if not present.
-
-Whether to connect to the inverter. If this is `false` then lxp-bridge will ignore the entry and not attempt connection to this inverter.
+* **enabled**: _boolean_; defaults to `true` if not present  
+  Whether to connect to the inverter. If this is `false` then lxp-bridge will ignore the entry and not attempt connection to this inverter.
+* **host**: _IP or host_; must be present  
+  IP of your inverter on your LAN
+* **port**: _integer_; must be present  
+  port of your inverter on your LAN
 
 
 TODO: everything else :p
