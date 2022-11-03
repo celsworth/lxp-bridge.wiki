@@ -1,4 +1,6 @@
-The lxp-bridge configuration is a YAML file. This page will detail each section.
+The lxp-bridge configuration is a YAML file.
+
+There is no support for configuration re-loading; if you change it, restart lxp-bridge.
 
 ## inverters
 
