@@ -5,7 +5,7 @@ The recommended way to use lxp-bridge is with Docker. Images are provided on [Do
   1. Create a `config.yaml` by copying config.yaml.example from this repo and editing it. [TODO: details of what everything in config means]
   1. Start the container, using one of the following
      1. Either run docker directly with something like:
-          ```
+          ```bash
           # this example mounts the config.yaml in the current directory into the container where lxp-bridge expects to find it.
           docker run --init --rm --mount type=bind,source=${PWD}/config.yaml,target=/etc/config.yaml celsworth/lxp-bridge
           ```
@@ -18,7 +18,7 @@ If you're not a Docker fan, you can also compile it from source:
 
   1. [Install Rust](https://www.rust-lang.org/tools/install)
   1. Build and "install" lxp-bridge:
-     ```
+     ```bash
      git clone https://github.com/celsworth/lxp-bridge.git
      cd lxp-bridge
      sudo apt-get install pkg-config libssl-dev # or equivalent for your distribution
@@ -29,7 +29,7 @@ If you're not a Docker fan, you can also compile it from source:
      ```
   1. Edit /etc/lxp-bridge/config.yaml to suit your configuration
   1. Use [systemd/lxp-bridge.service](systemd/lxp-bridge.service) to get it running:
-     ```
+     ```bash
      sudo cp systemd/lxp-bridge.service /etc/systemd/system
      sudo systemctl daemon-reload
      sudo systemctl start lxp-bridge
