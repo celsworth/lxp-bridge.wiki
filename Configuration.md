@@ -74,6 +74,8 @@ lxp-bridge will not create the database for you; you need to do that and grant t
 
 As newer tables/columns are added, newer versions of lxp-bridge will keep the schema up to date automatically when restarted, via new files being added with new queries in these migration directories.
 
+See also [[Database Setup|database].
+
 ## mqtt
 
 ```yaml
