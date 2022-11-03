@@ -29,7 +29,7 @@ This is an array of inverters to connect to. It's an array as some people have m
 
 ### Serial Numbers
 
-For now, the easiest way to find these is to log into Luxpower's "Monitor Center" and look under `Configuration -> Devices`. The two numbers you want are under the `Serial number` (this is our `serial`) and `Dongle` (this is our `datalog`) headers.
+For now, the easiest way to find these is to log into Luxpower's "Monitor Center" and look under _Configuration -> Devices_. The two numbers you want are under the `Serial number` (this is our `serial`) and `Dongle` (this is our `datalog`) headers.
 
 I plan to work on removing this step as I think it should be possible to autodetect the serials (the inverter broadcasts them out with every packet). The mobile apps seem to manage just fine without knowing the serials in advance, for instance.
 
@@ -104,11 +104,26 @@ Configuration of your MQTT broker. This is not an array; only one MQTT broker is
   The first element of the MQTT topic; this can be used to isolate multiple lxp-bridge instances, but generally can be left alone as `lxp`.
 
 
-
 ## influx
 
-TODO
+```yaml
+influx:
+  enabled: true
+  url: http://localhost:8086
+  username:
+  password:
+  database: lxp
+```
+
 
 ## scheduler
 
-TODO
+```yaml
+scheduler:
+  enabled: false
+  timesync:
+    enabled: false
+    cron: "0 0 * * *"
+```
+
+WIP, but probably don't use this, its not very reliable and may be removed.
