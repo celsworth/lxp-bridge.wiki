@@ -107,6 +107,8 @@ Configuration of your MQTT broker. This is not an array; only one MQTT broker is
 * **namespace**: _string_; defaults to `lxp` if not present  
   The first element of the MQTT topic; this can be used to isolate multiple lxp-bridge instances, but generally can be left alone as `lxp`.
 
+See [[MQTT]] for details on how lxp-bridge uses MQTT.
+
 
 ## influx
 
