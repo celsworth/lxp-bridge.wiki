@@ -33,4 +33,6 @@ If you're not a Docker fan, you can also compile it from source:
 
 ## Inverter Setup
 
+lxp-bridge expects to be able to connect to your inverter over TCP. The first time you set this up you'll need to open a port for it. The process for this is described at [Inverter Setup](https://github.com/celsworth/lxp-bridge/wiki/inverter_setup)
+
 ## Home Assistant Setup
