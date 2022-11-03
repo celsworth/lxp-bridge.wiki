@@ -23,11 +23,20 @@ This is an array of inverters to connect to. It's an array as some people have m
 * **port**: _integer_  
   Port of your inverter on your LAN
 * **serial**: _string_
-  Your inverter's serial number.
+  Your inverter's serial number. See below.
 * **datalog**: _string_
-  Your datalogger's serial number.
+  Your datalogger's serial number. See below.
 * **heartbeats**: _boolean_; defaults to `false` if not present
   Whether to respond to heartbeats sent by the inverter. See below.
+
+### Serial Numbers
+
+For now, the easiest way to find these is to log into Luxpower's "Monitor Center" and look under `Configuration -> Devices`. The two numbers you want are under the `Serial number` (this is our `serial`) and `Dongle` (this is our `datalog`) headers.
+
+I plan to work on removing this step as I think it should be possible to autodetect the serials (the inverter broadcasts them out with every packet). The mobile apps seem to manage just fine without knowing the serials in advance, for instance.
+
+It's worth noting that lxp-bridge only actually needs these configuring if you want to _control_ the inverter; ie changing parameters, turning AC Charge on/off etc. If you only want to _monitor_ the inverter then the values here don't matter (lxp-bridge may emit warnings to tell you they're wrong, but this is inconsequential). Just put in any 10 characters if you only want to monitor the power data.
+
 
 ### Heartbeats
 
