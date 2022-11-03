@@ -2,4 +2,5 @@
 * [[Getting Started|Getting-Started]]
   * [[Inverter Setup|Inverter-Setup]]
 * [[Configuration]]
+* [[MQTT]]
 * [[FAQ]]
