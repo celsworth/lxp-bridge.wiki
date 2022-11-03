@@ -1,3 +1,5 @@
+## Docker
+
 The recommended way to use lxp-bridge is with Docker. Images are provided on [Docker Hub](https://hub.docker.com/r/celsworth/lxp-bridge).
 
   1. Create a `config.yaml` by copying config.yaml.example from this repo and editing it. [TODO: details of what everything in config means]
@@ -9,6 +11,8 @@ The recommended way to use lxp-bridge is with Docker. Images are provided on [Do
           ```
      1. Or there's a [docker-compose.yaml.example](docker-compose.yaml.example) if you prefer that.
      1. [TODO: provide a systemd unit file to start with Docker?]
+
+## Compiling from source
 
 If you're not a Docker fan, you can also compile it from source:
 
@@ -31,8 +35,8 @@ If you're not a Docker fan, you can also compile it from source:
      sudo systemctl start lxp-bridge
      ```
 
-## Inverter Setup
+# Inverter Setup
 
 lxp-bridge expects to be able to connect to your inverter over TCP. The first time you set this up you'll need to open a port for it. The process for this is described at [Inverter Setup](https://github.com/celsworth/lxp-bridge/wiki/inverter_setup)
 
-## Home Assistant Setup
+# Home Assistant Setup
