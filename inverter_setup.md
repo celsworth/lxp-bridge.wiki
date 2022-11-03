@@ -22,6 +22,8 @@ Check that `AC Charge Start Time 1` and `AC Charge End Time 1` are `00:00` and `
 
 ![](ac_charge_times.png)
 
-This means that AC Charging can be used between 00:00 and 23:59 (ie, any time of day). Note that you can leave `AC Charge Enable` itself disabled; lxp-bridge will toggle this on/off as required, but it has no effect if you don't set some times it can work.
+This means that AC Charging can be used between 00:00 and 23:59 (ie, any time of day). Note that you can leave `AC Charge Enable` itself disabled; lxp-bridge can toggle this on/off as required, but it has no effect if you don't set some times it can work.
 
 Time 2 and Time 3 can be left as they are, unless you specifically want more specific time ranges setting.
+
+[TODO: we could probably just do all this setting the times in lxp-bridge itself.. could be a future improvement]
