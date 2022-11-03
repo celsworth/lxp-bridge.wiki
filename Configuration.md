@@ -1,5 +1,3 @@
-# WIP
-
 The lxp-bridge configuration is a YAML file. This page will detail each section.
 
 ## inverters
