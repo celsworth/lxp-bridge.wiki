@@ -1,5 +1,3 @@
-# Database Setup
-
 lxp-bridge can log input data to Postgres, MySQL, and SQLite. You just need to create an empty database and give lxp-bridge credentials to a user that can write to it. Tables will be created automatically at startup if they do not exist. Currently there's just one table; `inputs`.
 
 Configuration is done with an `url` in the config file, see examples below. They are connection strings along the format of:
