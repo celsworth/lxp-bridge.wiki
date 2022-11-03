@@ -5,7 +5,7 @@ The recommended way to use lxp-bridge is with Docker. Images are provided on [Do
   * the `latest` tag is the latest release. Note that we haven't hit v1.0 yet so every release is considered a pre-release and subject to breaking changes in subsequent releases. Normally you probably want to use this.
   * the `dev` tag is a build of the current HEAD. You should probably only use this if you want to test the very latest unreleased changes.
 
-  1. Create a `config.yaml` by copying config.yaml.example from this repo and editing it. [TODO: details of what everything in config means]
+  1. Create a `config.yaml` by copying config.yaml.example from this repo and editing it to taste. See [Configuration](https://github.com/celsworth/lxp-bridge/wiki/Configuration).
   1. Start the container, using one of the following
      1. Either run docker directly with something like:
           ```bash
@@ -30,7 +30,7 @@ If you're not a Docker fan, you can also compile it from source:
      sudo mkdir /etc/lxp-bridge
      sudo cp config.yaml.example /etc/lxp-bridge/config.yaml
      ```
-  1. Edit /etc/lxp-bridge/config.yaml to suit your configuration
+  1. Edit /etc/lxp-bridge/config.yaml to suit your configuration; see [Configuration](https://github.com/celsworth/lxp-bridge/wiki/Configuration).
   1. Use [systemd/lxp-bridge.service](systemd/lxp-bridge.service) to get it running:
      ```bash
      sudo cp systemd/lxp-bridge.service /etc/systemd/system
