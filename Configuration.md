@@ -88,7 +88,7 @@ mqtt:
     sensors: all # or e_pv_all,v_bat,soc etc
 ```
 
-Configuration of your MQTT broker. This is not an array; only one MQTT broker is supported.
+Configuration of your MQTT broker. This is not an array; only one MQTT broker is supported. [it could be a future improvement to support multiple; open an issue if you'd find this helpful]
 
 * **enabled**: _boolean_; defaults to `true` if not present  
   Whether to connect to the MQTT broker. If this is `false` then lxp-bridge will not connect to MQTT.
@@ -115,7 +115,7 @@ influx:
   database: lxp
 ```
 
-Configuration of your Influx database. This is not an array; only one database is supported.
+Configuration of your Influx database. This is not an array; only one database is supported. [it could be a future improvement to support multiple; open an issue if you'd find this helpful]
 
 * **enabled**: _boolean_; defaults to `true` if not present  
   Whether to store power data in InfluxDB. If this is `false` then lxp-bridge will not use InfluxDB.
