@@ -25,7 +25,7 @@ These inverters send a "heartbeat" packet occasionally, and this packet must be 
 
 When an inverter is connected to Luxpower's cloud servers, they respond to these packets and all is well.
 
-However, if you don't want to connect to, or can't connect to their servers, you will find no data is broadcast. You just get a heartbeat, every minute or so.
+However, if you don't want to connect to, or can't connect to their servers, you will find no input registers are broadcast. You just get a heartbeat, every minute or so.
 
 If this is the case for you, try setting the `inverter.heartbeats` option to `true` in the configuration.
 
@@ -34,7 +34,7 @@ This is disabled by default because I'm not sure how the inverter will respond t
 
 # Registers
 
-These inverters have two types of registers; input registers (read-only) and holding registers (read-write), as per standard modbus. They're referred to throughout lxp-bridge as `inputs` and `hold` respectively, for example in MQTT messages.
+These inverters have two types of registers; input registers (read-only) and holding registers (read-write), as per standard modbus. They're referred to throughout lxp-bridge as `inputs` (or "power data" and suchlike) and `hold` respectively, for example in MQTT messages.
 
 All the registers are 16bits. Sometimes data is split over multiple registers, eg serial number occupies 2-6, the time is in 12-14. Some inputs also split their data over two registers to get 32bits (in particular, total energy from PV etc).
 
