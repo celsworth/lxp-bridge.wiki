@@ -23,7 +23,9 @@ For example:
   * `lxp/cmd/$datalog/set/ac_charge` -> replies with `lxp/result/$datalog/set/ac_charge`
   * `lxp/cmd/$datalog/read/hold/1` -> replies with `lxp/result/$datalog/read/hold/1`
 
-Also you'll get a message containing the payload of the data you're reading. For example, publishing to `lxp/cmd/$datalog/read/hold/X` where X is an integer will also publish a response in `lxp/$datalog/hold/X` containing the value of register X. See below for full details on each message.
+You'll also get a message containing the data you're reading when appropriate. For example, publishing to `lxp/cmd/$datalog/read/hold/1` will publish the response in `lxp/$datalog/hold/1` containing the value of register 1.
+
+See below for full details on each message.
 
 
 ## `lxp/cmd/$datalog/read/hold/X`, payload = *empty*.
