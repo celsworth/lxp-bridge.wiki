@@ -1,7 +1,8 @@
 > ### This page is WIP!
 
-
 This page talks about how lxp-bridge interacts with MQTT. All the topics referenced below honour the `mqtt.namespace` in the configuration file; by default this is `lxp`, but if you change it, you'll need to adjust the topics discussed below accordingly.
+
+If you have not read [Inverter Basics](Inverter-Basics) yet, that is suggested first to understand what we mean by `hold` and `inputs` etc.
 
 
 # Monitoring
@@ -10,8 +11,6 @@ TODO.
 
 
 # Control
-
-If you have not read [Inverter Basics](Inverter-Basics) yet, that is suggested first to understand what we mean by `hold` and `inputs` etc.
 
 lxp-bridge subscribes to a subset of MQTT topics under `lxp/cmd/`. The next part of the topic is the datalogger serial number *or* the special keyword `all`. There are then a few commands to complete the topic; the examples below will all use `$datalog` as a placeholder for simplicity.
 
@@ -35,9 +34,11 @@ This prompts the inverter to immediately publish a set of input registers. These
 `1` corresponds to inputs registers 0-39, `2` is 40-79, and `3` is 80-119.
 
 
-## `lxp/cmd/$datalog/read/hold/X`, payload = *empty*
+## `lxp/cmd/$datalog/read/hold/X`, payload = *optional int*
 
 This reads holding register X. The unprocessed contents of the register will appear in `lxp/$datalog/hold/X`. Depending on which register you're reading, this may need further post-processing to make sense.
+
+If you provide a payload, it should be an integer which indicates the number of registers to read. For example, publishing `lxp/cmd/all/read/hold/68` with a payload of `6` will get you registers 68-73 inclusive (in individual messages, one register per message), which contain the current time on the inverter.
 
 Registers start at 0 and can go all the way up to 200 depending on your inverter model (some newer models or firmwares may go higher)
 
