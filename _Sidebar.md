@@ -6,3 +6,4 @@
 * [[FAQ]]
 * Technical
   * [[Inverter Basics|Inverter-Basics]]
+  * [[Clock Synchronization|Clock-Synchronization]]
