@@ -27,7 +27,7 @@ This is an array of inverters to connect to. It's an array as some people have m
 * **datalog**: _string_  
   Your datalogger's serial number. See below.
 * **heartbeats**: _boolean_; defaults to `false` if not present  
-  Whether to respond to heartbeats sent by the inverter. See [[the section in Inverter Basics|Inverter-Basics#inverter-heartbeats]].
+  Whether to respond to heartbeats sent by the inverter. See [[the section in Inverter Basics|Inverter-Basics#heartbeats]].
 
 ### Serial Numbers
 
