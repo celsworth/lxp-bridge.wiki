@@ -27,7 +27,7 @@ This is an array of inverters to connect to. It's an array as some people have m
 * **datalog**: _string_  
   Your datalogger's serial number. See below.
 * **heartbeats**: _boolean_; defaults to `false` if not present  
-  Whether to respond to heartbeats sent by the inverter. See below.
+  Whether to respond to heartbeats sent by the inverter. See [[the section in Inverter Basics|Inverter-Basics#inverter-heartbeats]].
 
 ### Serial Numbers
 
@@ -37,16 +37,6 @@ I plan to work on removing this step as I think it should be possible to autodet
 
 It's worth noting that lxp-bridge only actually needs these configuring if you want to _control_ the inverter; ie changing parameters, turning AC Charge on/off etc. If you only want to _monitor_ the inverter then the values here don't matter (lxp-bridge may emit warnings to tell you they're wrong, but this is inconsequential). Just put in any 10 characters if you only want to monitor the power data.
 
-
-### Heartbeats
-
-These inverters send a so-called "heartbeat" packet occasionally, and this packet must be responded to for the inverter to then broadcast power data (which you probably want to monitor for graphing etc, or you wouldn't be using this software).
-
-When an inverter is connected to Luxpower's cloud servers, they respond to these packets and all is well.
-
-However, if you don't want to connect to, or can't connect to their servers, you will find no data is broadcast. Setting this option to `true` will have lxp-bridge respond to heartbeats so power data is broadcast again.
-
-This is disabled by default because I'm not sure how the inverter will respond to getting two heartbeats, so you probably only want to enable this if a) Luxpower disappear and have no servers for you to connect to or b) you explicitly prevent your inverter from connecting to Luxpower, because they're in China.
 
 
 ## databases
