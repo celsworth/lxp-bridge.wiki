@@ -39,6 +39,8 @@ This prompts the inverter to immediately publish a set of input registers. These
 
 This reads holding register X. The unprocessed contents of the register will appear in `lxp/$datalog/hold/X`. Depending on which register you're reading, this may need further post-processing to make sense.
 
+Registers start at 0 and can go all the way up to 200 depending on your inverter model (some newer models or firmwares may go higher)
+
 ## `lxp/cmd/$datalog/read/param/X`, payload = *empty*
 
 This reads datalogger parameter X. The unprocessed reply will appear in `lxp/$datalog/param/X`. Depending on which parameter you're reading, this may need further post-processing to make sense.
