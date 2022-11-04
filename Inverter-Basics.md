@@ -4,5 +4,6 @@ This page attempts to cover some technical details about the inverter.
   * inputs, holdings, params
   * modbus over tcp with some custom header stuff
   * register summary doc
+  * quick mention of byte order in u16 registers
   * vague mentions of protocol but probably wants its own page
   * data broadcast to all clients
