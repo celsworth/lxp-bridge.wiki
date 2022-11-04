@@ -12,7 +12,7 @@ TODO.
 
 # Control
 
-lxp-bridge subscribes to a subset of MQTT topics under `lxp/cmd/`. The next part of the topic is the datalogger serial number *or* the special keyword `all`. If you use `all`, the message will be transmitted to all connected inverters. The examples below will all use `$datalog` as a placeholder.
+lxp-bridge subscribes to MQTT topics under `lxp/cmd/`. The next part of the topic is the datalogger serial number *or* the special keyword `all`. If you use `all`, the message will be transmitted to all connected inverters. The examples below will all use `$datalog` as a placeholder.
 
 Depending what you're asking lxp-bridge to do you may get a few response messages.
 
