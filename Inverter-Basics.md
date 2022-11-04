@@ -5,7 +5,7 @@ This page attempts to cover some technical details about the inverter. Might spl
 
 The inverter transmits the same thing to every connected client. That is to say, if client 1 requests the contents of a register, client 2 will see the reply to it as well as client 1. You can see this if you go to the Luxpower cloud portal and press "Read" on the remote management page; lxp-bridge will also see the registers it reads (all of them!) and spit them out into logs and MQTT.
 
-This is worth knowing, as it means Luxpower can basically see everything you're doing while your inverter is connected to them. If you read a register, they'll get the reply to it as well. This may or may not be a problem depending on how paranoid you want to be, just bear it in mind.
+This is worth knowing, as it means Luxpower can basically see everything you're doing while your inverter is connected to them. If you read a register, they'll get the reply to it as well. If you were already connected to them then they already know everything about your inverter, but now they can see you're doing a bit more with it than they might expect most users to. This may or may not be a problem depending on how paranoid you want to be, just bear it in mind.
 
 Also, if you request inputs manually too often, you'll spam them as well and eventually they might not be too impressed with the frequency of data they have to record from your inverter. It has been seen they've gradually decreased the frequency of periodic inputs broadcasts over time; they started at 2 minute intervals when I got my inverter, and have increased to 3 minutes, and now 5. Presumably to manage the amount of data storage they have to deal with.
 
