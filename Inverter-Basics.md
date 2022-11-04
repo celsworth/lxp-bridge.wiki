@@ -1,12 +1,5 @@
-This page attempts to cover some technical details about the inverter.
+This page attempts to cover some technical details about the inverter. Might split it up into more basic/advanced topics as it grows.
 
-* notes to cover
-  * modbus over tcp with some custom header stuff
-  * register summary doc
-  * quick mention of byte order in u16 registers
-  * vague mentions of protocol but probably wants its own page
-
-Maybe split some of that into an advanced doc..
 
 # Packet Broadcasting - aka Luxpower Can See What You Are Doing
 
