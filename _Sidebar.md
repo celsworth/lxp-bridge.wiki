@@ -4,3 +4,5 @@
 * [[Configuration]]
 * [[MQTT]]
 * [[FAQ]]
+* Technical
+  * [[Inverter Basics|Inverter-Basics]]
