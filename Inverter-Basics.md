@@ -51,8 +51,6 @@ Packets to/from the inverter have a TCP header; I think this is actually specifi
 
 The protocol version and packet length are little-endian, so `02, 00` is protocol 2. The packet length is the length of all *remaining bytes*, so excluding the header, protocol, and length itself.
 
-The rest of the packet seems to be fairly standard modbus, though this can vary depending on what TCP Function is.
-
 | TCP Function | Description |
 | - | - |
 | 0xc1 | Heartbeat |
@@ -62,7 +60,7 @@ The rest of the packet seems to be fairly standard modbus, though this can vary 
 
 There are others, but they're a bit specialist (firmware updates etc I believe) so not of much concern to us.
 
-## TCP Function 193 (0xc1) - Heartbeats
+## TCP Function 0xc1 - Heartbeats
 
 See above for more information on Heartbeats; these don't have any content and consist of a single zero byte after the above header, which simply represents a zero payload length, ie nothing follows it. I suspect this is datalogger-specific and doesn't actually talk to the inverter proper.
 
@@ -74,11 +72,11 @@ a1 1a 02 00 0d 00 01 c1 XX XX XX XX XX XX XX XX XX XX 00
 
 So protocol 2, `0x0d 0x00` length (13 bytes following this 0x00), `0x01` address, and `0xc1` tcp function.
 
-## TCP Function 194 (0xc2) - Translated Data
+## TCP Function 0xc2 - Translated Data
 
-This is the meat of communications with the inverter itself.
+This is the meat of communications with the inverter itself. This TCP Function is used for reading and writing holdings, and reading inputs.
 
-
+[TODO document all this, this is starting to seem like the entire section needs its own page]
 
 
 When sent over the network, registers are split into 8bit bytes, little-endian. So for example if I read holding register 30, which is `GRID_VOLT_LIMIT1_HIGH`, I get back `[62, 10]` (you can see this in the DEBUG log messages, all the network traffic is logged).
