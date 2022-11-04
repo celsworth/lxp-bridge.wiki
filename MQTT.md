@@ -17,7 +17,11 @@ If you have not read [Inverter Basics](Inverter-Basics) yet, that is suggested f
 
 Depending what you're asking lxp-bridge to do you may get a few response messages.
 
-You'll get a `result` topic which contains a payload of `OK` or `FAIL`; these are useful for things like setting registers. The topic replaces `cmd` with `result`. For example, if you set AC Charge by sending a message `lxp/cmd/$datalog/set/ac_charge`, you'll get a response in `lxp/result/$datalog/set/ac_charge`. Sending `lxp/cmd/$datalog/read/hold/1` will reply with `lxp/result/$datalog/read/hold/1` etc.
+You'll get a `result` topic which contains a payload of `OK` or `FAIL`; these are useful for things like setting registers. The topic replaces `cmd` with `result`.
+
+For example:
+  * `lxp/cmd/$datalog/set/ac_charge` -> replies with `lxp/result/$datalog/set/ac_charge`
+  * `lxp/cmd/$datalog/read/hold/1` -> replies with `lxp/result/$datalog/read/hold/1`
 
 Also you'll get a message containing the payload of the data you're reading. For example, publishing to `lxp/cmd/$datalog/read/hold/X` where X is an integer will also publish a response in `lxp/$datalog/hold/X` containing the value of register X. See below for full details on each message.
 
