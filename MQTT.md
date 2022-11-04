@@ -11,13 +11,13 @@ TODO.
 
 # Control
 
-lxp-bridge subscribes to a subset of MQTT topics under `lxp/cmd/`. The next part of the topic is the datalogger serial number *or* the special keyword `all`. There are then a few commands to complete the topic; the examples below will all use `$datalog` as a placeholder for simplicity.
-
 If you have not read [Inverter Basics](Inverter-Basics) yet, that is suggested first to understand what we mean by `hold` and `inputs` etc.
+
+lxp-bridge subscribes to a subset of MQTT topics under `lxp/cmd/`. The next part of the topic is the datalogger serial number *or* the special keyword `all`. There are then a few commands to complete the topic; the examples below will all use `$datalog` as a placeholder for simplicity.
 
 Depending what you're asking lxp-bridge to do you may get a few response messages.
 
-You'll get a `result` topic which contains a payload of `OK` or `FAIL`; these are useful for things like setting registers. The topic replaces `cmd` with `result`.
+You'll get a `result` topic which contains a payload of `OK` or `FAIL`; these are useful for things like setting registers. The topic replaces `cmd` with `result`. These generally contain `FAIL` when lxp-bridge didn't get the expected response from the inverter.
 
 For example:
   * `lxp/cmd/$datalog/set/ac_charge` -> replies with `lxp/result/$datalog/set/ac_charge`
@@ -28,6 +28,19 @@ You'll also get a message containing the data you're reading when appropriate. F
 See below for full details on each message.
 
 
-## `lxp/cmd/$datalog/read/hold/X`, payload = *empty*.
+## `lxp/cmd/$datalog/read/inputs/X`, where X is 1 - 3, payload = *empty*
 
-This reads holding register X, and publishes the contents at `lxp/$datalog/hold/X`.
+This prompts the inverter to immediately publish a set of input registers. These get published every few minutes anyway but with this you can read them on-demand.
+
+`1` corresponds to inputs registers 0-39, `2` is 40-79, and `3` is 80-119.
+
+
+## `lxp/cmd/$datalog/read/hold/X`, payload = *empty*
+
+This reads holding register X. The unprocessed contents of the register will appear in `lxp/$datalog/hold/X`. Depending on which register you're reading, this may need further post-processing to make sense.
+
+### `lxp/cmd/$datalog/read/param/X`, payload = *empty*
+
+This reads datalogger parameter X. The unprocessed reply will appear in `lxp/$datalog/param/X`. Depending on which parameter you're reading, this may need further post-processing to make sense.
+
+TODO: separate doc with known parameters? For now only 0 is known to work, which is the interval between inputs being published, in seconds.
