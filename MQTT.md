@@ -16,7 +16,7 @@ lxp-bridge subscribes to MQTT topics under `lxp/cmd/`. The next part of the topi
 
 Depending what you're asking lxp-bridge to do you may get a few response messages.
 
-You'll get a `result` topic which contains a payload of `OK` or `FAIL`; these are useful for things like setting registers. The topic replaces `cmd` with `result`. These generally contain `FAIL` when lxp-bridge didn't get the expected response from the inverter.
+You'll get a `result` topic which contains a payload of `OK` or `FAIL`; these are useful for things like setting registers. These are identified by being under the `lxp/result/` namespace; `cmd` is replaced with `result`. These generally contain `FAIL` when lxp-bridge didn't get the expected response from the inverter.
 
 For example:
   * `lxp/cmd/$datalog/set/ac_charge` -> replies with `lxp/result/$datalog/set/ac_charge`
