@@ -20,7 +20,7 @@ Also, if you request inputs manually too often, you'll spam them as well and eve
 Ultimately the goal of this project is to be completely self-sufficient and be able to disconnect from Luxpower entirely, and still have a fully working controllable inverter.
 
 
-# Inverter Heartbeats
+# Heartbeats
 
 These inverters send a "heartbeat" packet occasionally, and this packet must be responded to for the inverter to then broadcast power data (which you probably want to monitor for graphing etc, or you wouldn't be using this software).
 
