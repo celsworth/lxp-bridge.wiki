@@ -21,4 +21,4 @@ However, if you don't want to connect to, or can't connect to their servers, you
 
 If this is the case for you, try setting the `inverter.heartbeats` option to `true` in the configuration.
 
-This is disabled by default because I'm not sure how the inverter will respond to getting two heartbeats, so you probably only want to enable this if a) Luxpower disappear and have no servers for you to connect to or b) you explicitly prevent your inverter from connecting to Luxpower, because they're in China.
+This is disabled by default because I'm not sure how the inverter will respond to getting two heartbeats, so you probably only want to enable this if Luxpower disappear and have no servers for you to connect to, or you explicitly prevent your inverter from connecting to Luxpower, because they're in China.
