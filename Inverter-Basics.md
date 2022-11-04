@@ -8,12 +8,15 @@ This page attempts to cover some technical details about the inverter.
 
 Maybe split some of that into an advanced doc..
 
+# Data Broadcasting - Luxpower Can See What You Are Doing
 
 The inverter transmits the same thing to every connected client. That is to say, if client 1 requests the contents of a register, client 2 will see the reply to it as well as client 1. You can see this if you go to the Luxpower cloud portal and press "Read" on the remote management page; lxp-bridge will see all the registers it reads and spit them out into logs and MQTT.
 
-Also, if you request inputs too often, you'll spam them and eventually they might not be too impressed with the frequency of data they have to record from your inverter.
-
 This is worth knowing, as it means Luxpower can basically see everything you're doing while your inverter is connected to them. If you read a register, they'll get the reply to it as well. This may or may not be a problem depending on how paranoid you want to be, just bear it in mind.
+
+Also, if you request inputs manually too often, you'll spam them and eventually they might not be too impressed with the frequency of data they have to record from your inverter. It has been seen they've gradually decreased the automated inputs broadcasts over time; they started at 2 minute intervals when I got my inverter, and have increased to 3 minutes, and now 5. Presumably to manage the amount of data storage they have to deal with.
+
+Ultimately the goal of this project is to be completely self-sufficient and be able to disconnect from Luxpower entirely, and still have a fully working controllable inverter.
 
 
 # Inverter Heartbeats
@@ -37,8 +40,14 @@ There's a third type which seems to be specific to the datalogger stick, these a
 
 Registers are 16bit words.
 
+When sent over the network, they're split into 8bit bytes, little-endian. So for example if I read holding register 30, which is `GRID_VOLT_LIMIT1_HIGH`, I get back 2622. This is 1/10th of a volt, so 262.2v (for the UK market). It's sent over the network as `[62, 10]`.
 
-# TCP Packet Format
+```
+62 + (10 << 8) = 2622
+```
+
+
+# TCP Packet Header Format
 
 (move to an advanced doc, probably)
 
