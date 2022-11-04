@@ -5,10 +5,16 @@ This page attempts to cover some technical details about the inverter.
   * register summary doc
   * quick mention of byte order in u16 registers
   * vague mentions of protocol but probably wants its own page
-  * data broadcast to all clients
-
 
 Maybe split some of that into an advanced doc..
+
+
+The inverter transmits the same thing to every connected client. That is to say, if client 1 requests the contents of a register, client 2 will see the reply to it as well as client 1. You can see this if you go to the Luxpower cloud portal and press "Read" on the remote management page; lxp-bridge will see all the registers it reads and spit them out into logs and MQTT.
+
+Also, if you request inputs too often, you'll spam them and eventually they might not be too impressed with the frequency of data they have to record from your inverter.
+
+This is worth knowing, as it means Luxpower can basically see everything you're doing while your inverter is connected to them. If you read a register, they'll get the reply to it as well. This may or may not be a problem depending on how paranoid you want to be, just bear it in mind.
+
 
 # Inverter Heartbeats
 
@@ -25,11 +31,11 @@ This is disabled by default because I'm not sure how the inverter will respond t
 
 # Registers
 
-Luxpower inverters have two types of registers; input registers and holding registers. They're referred to throughout lxp-bridge as `inputs` and `hold` respectively, for example in MQTT messages.
+Luxpower inverters have two types of registers; input registers (read-only) and holding registers (read-write), as per standard modbus. They're referred to throughout lxp-bridge as `inputs` and `hold` respectively, for example in MQTT messages.
 
 There's a third type which seems to be specific to the datalogger stick, these are called `params`. Little is known about these apart from param 0 is the interval between data broadcasts.
 
-Registers are int16 types.
+Registers are 16bit words.
 
 
 # TCP Packet Format
