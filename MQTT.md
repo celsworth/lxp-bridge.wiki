@@ -31,7 +31,7 @@ See below for full details on each message.
 
 This reads holding register X. The unprocessed contents of the register will appear in `lxp/$datalog/hold/X`. Depending on which register you're reading, this may need further post-processing to make sense.
 
-If you provide a payload, it should be an integer which indicates the number of registers to read. For example, publishing `lxp/cmd/all/read/hold/68` with a payload of `6` will get you registers 68-73 inclusive (in individual messages, one register per message), which contain the current time on the inverter.
+If you provide a payload, it should be an integer which indicates the number of registers to read. For example, publishing `lxp/cmd/all/read/hold/12` with a payload of `3` will get you registers 12-14 inclusive (in individual messages, one register per message), which contain the current time on the inverter.
 
 Registers start at 0 and can go all the way up to 200 depending on your inverter model (some newer models or firmwares may go higher)
 
