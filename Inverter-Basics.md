@@ -1,5 +1,13 @@
 This page attempts to cover some technical details about the inverter. Might split it up into more basic/advanced topics as it grows.
 
+# Registers
+
+There are two types of registers; input registers (read-only) and holding registers (read-write), as per standard modbus. They're referred to throughout lxp-bridge as `inputs` (or "power data" and suchlike) and `hold` respectively, for example in MQTT messages.
+
+All the registers are 16bits. Sometimes data is split over multiple registers, eg serial number occupies 2-6, the time is in 12-14. Some inputs also split their data over two registers to get 32bits (in particular, total energy from PV etc).
+
+There's a third type which seems to be specific to the datalogger stick, these are called `params`. Little is known about these apart from param 0 is the interval between data broadcasts.
+
 
 # Packet Broadcasting - aka Luxpower Can See What You Are Doing
 
@@ -25,64 +33,3 @@ If this is the case for you, try setting the `inverter.heartbeats` option to `tr
 This is disabled by default because I'm not sure how the inverter will respond to getting two heartbeats, so you probably only want to enable this if Luxpower disappear and have no servers for you to connect to, or you explicitly prevent your inverter from connecting to them, because they're in China.
 
 
-# Registers
-
-There are two types of registers; input registers (read-only) and holding registers (read-write), as per standard modbus. They're referred to throughout lxp-bridge as `inputs` (or "power data" and suchlike) and `hold` respectively, for example in MQTT messages.
-
-All the registers are 16bits. Sometimes data is split over multiple registers, eg serial number occupies 2-6, the time is in 12-14. Some inputs also split their data over two registers to get 32bits (in particular, total energy from PV etc).
-
-There's a third type which seems to be specific to the datalogger stick, these are called `params`. Little is known about these apart from param 0 is the interval between data broadcasts.
-
-
-# TCP Packet Format
-
-(move to an advanced doc, probably)
-
-Packets to/from the inverter have a TCP header; I think this is actually specific to the datalogger stick, if you talk RS485 directly to the inverter (I've never tried), this part is probably not there.
-
-| Offset | Bytes  | Description |
-| ------ | ------ | ----------- |
-| 0      | 2      | Header (0xa1, 0x1a) |
-| 2      | 2      | Protocol version |
-| 4      | 2      | Packet length |
-| 6      | 1      | Address |
-| 7      | 1      | TCP Function |
-| 8      | 10     | Datalog Serial Number |
-
-The protocol version and packet length are little-endian, so `02, 00` is protocol 2. The packet length is the length of all *remaining bytes*, so excluding the header, protocol, and length itself.
-
-| TCP Function | Description |
-| - | - |
-| 0xc1 | Heartbeat |
-| 0xc2 | Translated Data |
-| 0xc3 | Read Param |
-| 0xc4 | Write Param |
-
-There are others, but they're a bit specialist (firmware updates etc I believe) so not of much concern to us.
-
-## TCP Function 0xc1 - Heartbeats
-
-See above for more information on Heartbeats; these don't have any content and consist of a single zero byte after the above header, which simply represents a zero payload length, ie nothing follows it. I suspect this is datalogger-specific and doesn't actually talk to the inverter proper.
-
-A complete heartbeat example (with redacted datalog serial number), might be: 
-
-```
-a1 1a 02 00 0d 00 01 c1 XX XX XX XX XX XX XX XX XX XX 00
-```
-
-So protocol 2, `0x0d 0x00` length (13 bytes following this 0x00), `0x01` address, and `0xc1` tcp function.
-
-## TCP Function 0xc2 - Translated Data
-
-This is the meat of communications with the inverter itself. This TCP Function is used for reading and writing holdings, and reading inputs.
-
-[TODO document all this, this is starting to seem like the entire section needs its own page]
-
-
-When sent over the network, registers are split into 8bit bytes, little-endian. So for example if I read holding register 30, which is `GRID_VOLT_LIMIT1_HIGH`, I get back `[62, 10]` (you can see this in the DEBUG log messages, all the network traffic is logged).
-
-```
-62 + (10 << 8) = 2622
-```
-
-This is 1/10th of a volt, so 262.2v (for the UK market).
