@@ -27,7 +27,7 @@ This is disabled by default because I'm not sure how the inverter will respond t
 
 # Registers
 
-These inverters have two types of registers; input registers (read-only) and holding registers (read-write), as per standard modbus. They're referred to throughout lxp-bridge as `inputs` (or "power data" and suchlike) and `hold` respectively, for example in MQTT messages.
+There are two types of registers; input registers (read-only) and holding registers (read-write), as per standard modbus. They're referred to throughout lxp-bridge as `inputs` (or "power data" and suchlike) and `hold` respectively, for example in MQTT messages.
 
 All the registers are 16bits. Sometimes data is split over multiple registers, eg serial number occupies 2-6, the time is in 12-14. Some inputs also split their data over two registers to get 32bits (in particular, total energy from PV etc).
 
