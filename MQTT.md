@@ -1,6 +1,6 @@
 > ### This page is WIP!
 
-This page talks about how lxp-bridge interacts with MQTT. All the topics referenced below honour the `mqtt.namespace` in the configuration file; by default this is `lxp`, but if you change it, you'll need to adjust the topics discussed below accordingly.
+This page talks about how lxp-bridge interacts with MQTT. All the topics referenced below assume the default `mqtt.namespace` in the configuration file; by default this is `lxp`, but if you change it, you'll need to adjust the topics discussed below accordingly.
 
 If you have not read [Inverter Basics](Inverter-Basics) yet, that is suggested first to understand what we mean by `hold` and `inputs` etc.
 
