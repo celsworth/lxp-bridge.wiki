@@ -1,6 +1,7 @@
 This is a list of inputs registers on the inverter.
 
 | Register | JSON Key | Description |
+| -        | -        | - |
 | 0        | status   | 0 = idle [more to fill in here]   |
 | 1        | v_pv_1   | Voltage of PV String 1 (hybrid inverters only) |
 | 2        | v_pv_2   | Voltage of PV String 1 (hybrid inverters only) |
