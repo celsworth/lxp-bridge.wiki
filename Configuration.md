@@ -1,4 +1,4 @@
-The lxp-bridge configuration is a YAML file.
+The configuration file is YAML; by default lxp-bridge expects to find it at `config.yaml` in the current directory but you can change this with the `-c` switch on startup.
 
 There is no support for configuration re-loading; if you change it, restart lxp-bridge.
 
