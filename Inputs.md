@@ -4,7 +4,7 @@ It's not (yet) possible to read individual inputs registers with lxp-bridge, but
 
 | Register | JSON Key  | Unit | Description |
 | -        | -            | - | - |
-| 0        | status       |   | 0 = idle [more to fill in here]   |
+| 0        | status       |   | 0 = idle; see full statuses below |
 | 1        | v_pv_1       | V |V oltage of PV String 1 (hybrid inverters only) |
 | 2        | v_pv_2       | V |Voltage of PV String 1 (hybrid inverters only) |
 | 3        | v_pv_3       | V |Voltage of PV String 1 (hybrid inverters only) |
@@ -24,3 +24,21 @@ It's not (yet) possible to read individual inputs registers with lxp-bridge, but
 | 17       | p_rec        | W | Active AC charge power |
 | 18       |              | 0.01A | Inductor current RMS (not exposed in lxp-bridge yet) |
 | 19       | pf           | 0.001 | Grid power factor |
+
+## Status
+
+| Bit | Description |
+| - | - |
+| 0 | idle / standby |
+| 0x01 | fault |
+| 0x02 | programming |
+| 0x04 | pv supporting load first; surplus into grid |
+| 0x08 | pv charging battery |
+| 0x10 | discharge battery to support load; surplus into grid |
+| 0x14 | pv + battery discharging to support load; surplus into grid |
+| 0x20 | ac charging battery |
+| 0x28 | pv + ac charging battery |
+| 0x40 | battery powering EPS (grid off) |
+| 0x80 | pv not sufficient to power EPS? (grid off) |
+| 0xc0 | pv + battery powering EPS (grid off) |
+| 0x88 | pv powering EPS (grid off); surplus stored in battery |
