@@ -16,6 +16,6 @@ Assuming a datalogger serial number of `3333333333`, these messages are publishe
 
 This tells HomeAssistant that it can watch the topic `lxp/3333333333/inputs/all`, look into it for a key called `soc`, and record that as a percentage with the label "Battery Percentage".
 
-The full list of sensors supported is the same as the keys in the inputs fields. See the `JSON Keys` column in [[List of Inverter Input Registers|Inputs]]
+The full list of sensors supported is the same as the keys in the inputs JSON MQTT messages. See the `JSON Keys` column in [[List of Inverter Input Registers|Inputs]]
 
 In the configuration, you can specify either `all` sensors, or a comma-separated list of ones you're interested in.
