@@ -70,7 +70,7 @@ Note that the units below represent the raw registers. The processed data in the
 | 82       | max_dischg_curr | 0.01A  | BMS max discharge current |
 | 83       | charge_volt_ref | 0.1V  | BMS charge voltage reference |
 | 84       | dischg_cut_volt | 0.1V  | BMS discharge cutoff voltage |
-| 85 - 94  | bat_status_\* |       | BMS statuses |
+| 85 - 94  | bat_status_\* |       | BMS statuses (where \* is 0 to 9) |
 | 95       | bat_status_inv|       | BMS status collected by inverter |
 | 96       | bat_count     |       | Battery parallel count |
 | 97       | bat_capacity  | Ah    | Battery capacity |
