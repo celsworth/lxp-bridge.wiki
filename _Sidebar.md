@@ -6,7 +6,7 @@
   * [[Home Assistant|MQTT-Home-Assistant]]
 * [[FAQ]]
 * Technical
-  * [[List of Inputs Registers|Inputs]]
+  * [[List of Input Registers|Inputs]]
   * [[Inverter Basics|Inverter-Basics]]
   * [[Clock Synchronization|Clock-Synchronization]]
   * [[TCP Packet Spec|TCP-Packet-Spec]]
