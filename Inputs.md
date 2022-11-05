@@ -8,10 +8,10 @@ Note that the units below represent the raw registers. The processed data in the
 | Register | JSON Key     | Unit | Description |
 | -        | -            | - | - |
 | 0        | status       |   | 0 = idle; see full statuses below |
-| 1        | v_pv_1       | V | Voltage of PV String 1 (hybrid inverters only) |
-| 2        | v_pv_2       | V | Voltage of PV String 1 (hybrid inverters only) |
-| 3        | v_pv_3       | V | Voltage of PV String 1 (hybrid inverters only) |
-| 4        | v_bat        | V | Voltage of battery stack |
+| 1        | v_pv_1       | 0.1V | Voltage of PV String 1 (hybrid inverters only) |
+| 2        | v_pv_2       | 0.1V | Voltage of PV String 1 (hybrid inverters only) |
+| 3        | v_pv_3       | 0.1V | Voltage of PV String 1 (hybrid inverters only) |
+| 4        | v_bat        | 0.1V | Voltage of battery stack |
 | 5        | soc & soh    | % | State of Charge & Health of battery pack [two u8] |
 | 6        |              |   | Unknown / Reserved |
 | 7        | p_pv_1       | W | Power on PV string 1 (hybrid inverters only) |
