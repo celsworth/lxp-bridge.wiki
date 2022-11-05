@@ -96,14 +96,13 @@ Configuration of your MQTT broker. This is not an array; only one MQTT broker is
   Password to connect to MQTT broker with, if required.
 * **namespace**: _string_; defaults to `lxp` if not present  
   The first element of the MQTT topic; this can be used to isolate multiple lxp-bridge instances, but generally can be left alone as `lxp`.
-* **homeassistant**: an optional hash of the following:
+* **homeassistant**: an optional hash of the following: (see also [[here| MQTT-Home-Assistant]] for more details)
   * **enabled**: _bool_; defaults to `true` if not present  
     Whether to send HomeAssistant auto-discovery MQTT messages on startup.
   * **prefix**: _string_; defaults to `homeassistant` if not present
     The MQTT topic to start auto-discovery messages with.
   * **sensors**: _string_; defaults to `all` if not present
     Either `all` or a comma-separated list of inputs sensors to include in auto-discovery messages.
-
 
 See [[MQTT]] for details on how lxp-bridge uses MQTT.
 
