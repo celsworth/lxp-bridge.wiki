@@ -49,7 +49,7 @@ This is the meat of communications with the inverter itself. This TCP Function i
 | Device Function | Description |
 | - | - |
 | 0x3 | Read Holding |
-| 0x4 | Read Inputs |
+| 0x4 | Read Input |
 | 0x6 | Write Single Holding |
 | 0x10 | Write Multi Holding |
 
