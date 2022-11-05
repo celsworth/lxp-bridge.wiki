@@ -5,14 +5,14 @@ Packets to/from the inverter have a TCP header; I think this is actually specifi
 
 | Offset | Bytes  | Description |
 | ------ | ------ | ----------- |
-| 0      | 2      | Header (0xa1, 0x1a) |
+| 0      | 2      | Prefix (0xa1, 0x1a) |
 | 2      | 2      | Protocol version |
 | 4      | 2      | Packet length |
-| 6      | 1      | Address |
+| 6      | 1      | Address? |
 | 7      | 1      | TCP Function |
 | 8      | 10     | Datalog Serial Number |
 
-The protocol version and packet length are little-endian, so `02, 00` is protocol 2. The packet length is the length of all *remaining bytes*, so excluding the header, protocol, and length itself.
+The protocol version and packet length are little-endian, so `02, 00` is protocol 2. The packet length is the length of all *remaining bytes*, so excluding the prefix, protocol, and length itself.
 
 | TCP Function | Description |
 | - | - |
@@ -37,9 +37,22 @@ So protocol 2, `0x0d 0x00` length (13 bytes following this 0x00), `0x01` address
 
 ## TCP Function 0xc2 - Translated Data
 
-This is the meat of communications with the inverter itself. This TCP Function is used for reading and writing holdings, and reading inputs.
+This is the meat of communications with the inverter itself. This TCP Function is used for reading and writing holdings, and reading inputs. These offsets are reset to zero-based, but this all follows the header detailed above.
 
-[TODO document all this, this is starting to seem like the entire section needs its own page]
+| Offset | Bytes  | Description |
+| - | - | - |
+| 0  | 1  | Address? |
+| 1  | 1  | Device Function |
+| 2  | 10 | Inverter Serial Number |
+| 18 | 2 | Data Length |
+
+| Device Function | Description |
+| - | - |
+| 0x3 | Read Holding |
+| 0x4 | Read Input |
+| 0x6 | Write Single Holding |
+| 0x10 | Write Multi Holding |
+
 
 
 When sent over the network, registers are split into 8bit bytes, little-endian. So for example if I read holding register 30, which is `GRID_VOLT_LIMIT1_HIGH`, I get back `[62, 10]` (you can see this in the DEBUG log messages, all the network traffic is logged).
