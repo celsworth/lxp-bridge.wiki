@@ -9,7 +9,7 @@ It's not (yet) possible to read individual inputs registers with lxp-bridge, but
 | 2        | v_pv_2       | V |Voltage of PV String 1 (hybrid inverters only) |
 | 3        | v_pv_3       | V |Voltage of PV String 1 (hybrid inverters only) |
 | 4        | v_bat        | V |Voltage of battery stack |
-| 5        | soc & soh    | % | State of Charge & Health of battery pack, in % [2x u8] |
+| 5        | soc & soh    | % | State of Charge & Health of battery pack [two u8] |
 | 6        |              |   | Unknown / Reserved |
 | 7        | p_pv_1       | W | Power on PV string 1 (hybrid inverters only) |
 | 8        | p_pv_2       | W |Power on PV string 2 (hybrid inverters only) |
