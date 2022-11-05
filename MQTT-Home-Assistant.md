@@ -1,0 +1,1 @@
+lxp-bridge includes support for publishing HomeAssistant-compatible auto-discovery messages on startup.
