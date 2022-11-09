@@ -1,4 +1,4 @@
-This is a list of inputs registers on the inverter.
+This is a list of inputs registers on the inverter. All these registers are read-only. Register numbers are in decimal.
 
 It's not (yet) possible to read individual inputs registers with lxp-bridge, but I've made the table include them for completeness.
 
