@@ -7,7 +7,7 @@ Note that the units below represent the raw registers. The processed data in the
 
 | Register | JSON Key     | Unit | Description |
 | -        | -            | - | - |
-| 0        | status       |   | 0 = idle; see full statuses below |
+| 0        | status       |   | 0 = idle; see list below |
 | 1        | v_pv_1       | 0.1V | Voltage of PV String 1 (hybrid inverters only) |
 | 2        | v_pv_2       | 0.1V | Voltage of PV String 1 (hybrid inverters only) |
 | 3        | v_pv_3       | 0.1V | Voltage of PV String 1 (hybrid inverters only) |
