@@ -1,6 +1,6 @@
 This is a list of input registers on the inverter. All these registers are read-only. Register numbers are in decimal.
 
-It's not (yet) possible to read individual input registers with lxp-bridge, but I've made the table include them for completeness.
+It's not (yet) possible to read individual input registers with lxp-bridge, but I've made the table include them for completeness. [See https://github.com/celsworth/lxp-bridge/pull/111 for this being added]
 
 Note that the units below represent the raw registers. The processed data in the JSON output is normalised into whole units and splits out soc/soh etc. So if the table below says 0.1V, that will have been "corrected" to 1V by the time it's sent to MQTT/InfluxDB/whatever.
 
