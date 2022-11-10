@@ -1,0 +1,1 @@
+List of holding registers. Will be added at some point, for now see [LXP_REGISTERS.txt](https://github.com/celsworth/lxp-bridge/blob/master/doc/LXP_REGISTERS.txt)
