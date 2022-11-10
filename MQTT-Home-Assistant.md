@@ -29,3 +29,5 @@ Assuming a datalogger serial number of `3333333333`, these messages are publishe
 ```
 
 This tells HomeAssistant that it can watch the topic `lxp/3333333333/inputs/all`, look into it for a key called `soc`, and record that as a percentage with the label "Battery Percentage".
+
+The `state_topic` honours the `namespace` setting from configuration; if you change it then new discovery messages will need to be sent for HA to continue seeing data.
