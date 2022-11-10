@@ -1,5 +1,19 @@
 lxp-bridge includes support for publishing HomeAssistant-compatible auto-discovery messages on startup.
 
+The configuration is done as subsection of `mqtt` like this:
+
+```yaml
+mqtt:
+  homeassistant:
+    enabled: true
+    prefix: homeassistant
+    sensors: all # or e_pv_all,v_bat,soc etc
+```
+
+The `prefix` shown here defaults to `homeassistant`, and is used as the first component of the discovery topics. This should normally be left as default as this is where a default HA installation expects them.
+
+The `sensors` key can list individual sensors to tell HA about (see the `JSON Key` column in [[List of Inverter Input Registers|Inputs]]) or alternatively the special value `all` will send a message for every input register in the MQTT messages.
+
 Assuming a datalogger serial number of `3333333333`, these messages are published to topics such as `homeassistant/sensor/3333333333_soc/config` and look like this:
 
 ```json
@@ -15,7 +29,3 @@ Assuming a datalogger serial number of `3333333333`, these messages are publishe
 ```
 
 This tells HomeAssistant that it can watch the topic `lxp/3333333333/inputs/all`, look into it for a key called `soc`, and record that as a percentage with the label "Battery Percentage".
-
-The full list of sensors supported is the same as the keys in the inputs JSON MQTT messages. See the `JSON Key` column in [[List of Inverter Input Registers|Inputs]].
-
-In the configuration, you can specify either `all` sensors, or a comma-separated list of ones you're interested in.
