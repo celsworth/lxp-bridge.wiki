@@ -2,7 +2,7 @@
 
 This page talks about how lxp-bridge interacts with MQTT. All the topics referenced below assume the default `mqtt.namespace` in the [[configuration file|Configuration#mqtt]]; by default this is `lxp`, but if you change it, you'll need to adjust the topics discussed below accordingly.
 
-If you have not read [[Inverter Basics|Inverter-Basics]] yet, that is suggested first to understand what we mean by `hold` and `inputs` etc.
+If you have not read [[Inverter Basics|Inverter-Basics]] yet, that is suggested first to understand what we mean by `hold` and `input` etc.
 
 
 # Monitoring
@@ -45,7 +45,7 @@ TODO: separate doc with known parameters? For now only 0 is known to work, which
 
 This prompts the inverter to broadcast a set of input registers.
 
-`1` corresponds to inputs registers 0-39, `2` is 40-79, and `3` is 80-119. It is not possible to read individual inputs registers, you need to read a set of 40 at a time.
+`1` corresponds to input registers 0-39, `2` is 40-79, and `3` is 80-119. It is not possible to read individual input registers, you need to read a set of 40 at a time.
 
 These get published every few minutes anyway (assuming the inverter gets a heartbeat response - TODO: doc this in technical section?) but with this you can read them on-demand. The *processed* contents appear in `lxp/$datalog/inputs/X` as a JSON hash.
 
