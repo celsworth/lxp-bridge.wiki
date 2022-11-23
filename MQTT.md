@@ -47,6 +47,6 @@ This prompts the inverter to broadcast a set of input registers.
 
 `1` corresponds to input registers 0-39, `2` is 40-79, and `3` is 80-119. It is not possible to read individual input registers, you need to read a set of 40 at a time.
 
-These get published every few minutes anyway (assuming the inverter gets a heartbeat response - TODO: doc this in technical section?) but with this you can read them on-demand. The *processed* contents appear in `lxp/$datalog/inputs/X` as a JSON hash.
+These get published every few minutes anyway (assuming the inverter gets a heartbeat response - see [[the section in Inverter Basics|Inverter-Basics#heartbeats]]) but with this you can read them on-demand. The *processed* contents appear in `lxp/$datalog/inputs/X` as a JSON hash.
 
 This is slightly different from the more raw approach of reading holdings and parameters, because this is where lxp-bridge started life, getting power data out of the inverter and into databases for graphing etc. Processing this data into a JSON hash makes it easier for consumers to process without needing to know too many internal inverter technical details.
