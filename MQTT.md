@@ -45,6 +45,7 @@ TODO: separate doc with known parameters? For now only 0 is known to work, which
 
 This reads input register X. The unprocessed contents of the register will appear in `lxp/$datalog/input/X`. Depending on which register you're reading, this may need further post-processing to make sense.
 
+The full list of registers can be found in [[Inputs|Inputs]].
 
 ## `lxp/cmd/$datalog/read/inputs/X`, where X is 1 - 3, payload = *empty*
 
