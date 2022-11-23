@@ -41,6 +41,11 @@ This reads datalogger parameter X. The unprocessed reply will appear in `lxp/$da
 
 TODO: separate doc with known parameters? For now only 0 is known to work, which is the interval between inputs being published, in seconds.
 
+## `lxp/cmd/$datalog/read/input/X`, where X is 0 - 119, payload = *empty*
+
+This reads input register X. The unprocessed contents of the register will appear in `lxp/$datalog/input/X`. Depending on which register you're reading, this may need further post-processing to make sense.
+
+
 ## `lxp/cmd/$datalog/read/inputs/X`, where X is 1 - 3, payload = *empty*
 
 This prompts the inverter to broadcast a set of input registers.
