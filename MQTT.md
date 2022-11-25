@@ -73,3 +73,31 @@ Set holding register X to the value in the payload, which should be a 16-bit int
 Set datalogger parameter X to the value in the payload, which should be a 16-bit integer. Do not do this unless you know what you are doing. Datalogger parameters are largely unknown and untested.
 
 The only verified parameter is 0, which is the interval in seconds between automated inputs broadcasting.
+
+## `lxp/cmd/$datalog/set/ac_charge`, payload = *boolean*
+
+Enable or disable AC Charging. Note that if you have AC Charge schedules set, this may not immediately actually start charging. This can be seen in registers 68 - 73 - AC_CHARGE_START_HOUR, AC_CHARGE_START_MINUTE, AC_CHARGE_END_HOUR, and AC_CHARGE_END_MINUTE (and _1 and _2). [TODO: provide easy ways to set these!]
+
+## `lxp/cmd/$datalog/set/forced_discharge`, payload = *boolean*
+
+Enable or disable immediate forced discharging.
+
+## `lxp/cmd/$datalog/set/charge_rate_pct`, payload = *percent*
+
+Send an integer in the range 0-100 (%) to this to set the global system charge rate. 100% is full power (3.6kW or whatever your inverter is rated at).
+
+## `lxp/cmd/$datalog/set/discharge_rate_pct`, payload = *percent*
+
+Send an integer in the range 0-100 (%) to this to set the global system discharge rate. 100% is full power (3.6kW or whatever your inverter is rated at).
+
+## `lxp/cmd/$datalog/set/ac_charge_rate_pct`, payload = *percent*
+
+Send an integer in the range 0-100 (%) to this to set the charge rate when AC charging (from the grid).  100% is full power (3.6kW or whatever your inverter is rated at).
+
+## `lxp/cmd/$datalog/set/ac_charge_soc_limit_pct`, payload = *percent*
+
+Send an integer in the range 0-100 (%) to this to set the battery SOC at which AC charging will stop.
+
+## `lxp/cmd/$datalog/set/discharge_cutoff_soc_limit_pct `, payload = *percent*
+
+Send an integer in the range 0-100 (%) to this to set the battery SOC at which discharging will stop.
