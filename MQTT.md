@@ -24,6 +24,10 @@ For example:
 
 You'll also get a message containing the data you're reading when appropriate. For example, publishing to `lxp/cmd/$datalog/read/hold/1` will publish the response in `lxp/$datalog/hold/1` containing the value of register 1.
 
+*boolean* values recognised as true in payloads are `1`, `t`, `true`, `on`, `y`, and `yes`. They're all equivalent. Anything else will be interpreted as false.
+
+*percent* values should be an integer between 0 and 100.
+
 See below for full details on each message.
 
 
