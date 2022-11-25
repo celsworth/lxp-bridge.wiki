@@ -33,30 +33,43 @@ See below for full details on each message.
 
 ## `lxp/cmd/$datalog/read/hold/X`, payload = *optional int*
 
-This reads holding register X. The unprocessed contents of the register will appear in `lxp/$datalog/hold/X`. Depending on which register you're reading, this may need further post-processing to make sense.
+Read holding register X. The unprocessed contents of the register will appear in `lxp/$datalog/hold/X`. Depending on which register you're reading, this may need further post-processing to make sense.
 
 If you provide a payload, it should be an integer which indicates the number of registers to read. For example, publishing `lxp/cmd/all/read/hold/12` with a payload of `3` will get you registers 12-14 inclusive (in individual messages, one register per message), which contain the current time on the inverter.
 
 Registers start at 0 and can go all the way up to 200 depending on your inverter model (some newer models or firmwares may go higher)
 
-## `lxp/cmd/$datalog/read/param/X`, payload = *empty*
+## `lxp/cmd/$datalog/read/input/X`, where X is 0 - 119, payload = *optional int*
 
-This reads datalogger parameter X. The unprocessed reply will appear in `lxp/$datalog/param/X`. Depending on which parameter you're reading, this may need further post-processing to make sense.
+Read input register X. The unprocessed contents of the register will appear in `lxp/$datalog/input/X`. Depending on which register you're reading, this may need further post-processing to make sense.
 
-TODO: separate doc with known parameters? For now only 0 is known to work, which is the interval between inputs being published, in seconds.
-
-## `lxp/cmd/$datalog/read/input/X`, where X is 0 - 119, payload = *empty*
-
-This reads input register X. The unprocessed contents of the register will appear in `lxp/$datalog/input/X`. Depending on which register you're reading, this may need further post-processing to make sense.
+If you provide a payload, it should be an integer which indicates the number of registers to read.
 
 The full list of registers can be found in [[Inputs|Inputs]].
 
 ## `lxp/cmd/$datalog/read/inputs/X`, where X is 1 - 3, payload = *empty*
 
-This prompts the inverter to broadcast a set of input registers.
+Prompt the inverter to broadcast a set of input registers.
 
 `1` corresponds to input registers 0-39, `2` is 40-79, and `3` is 80-119. It is not possible to read individual input registers, you need to read a set of 40 at a time.
 
 These get published every few minutes anyway (assuming the inverter gets a heartbeat response - see [[the section in Inverter Basics|Inverter-Basics#heartbeats]]) but with this you can read them on-demand. The *processed* contents appear in `lxp/$datalog/inputs/X` as a JSON hash.
 
 This is slightly different from the more raw approach of reading holdings and parameters, because this is where lxp-bridge started life, getting power data out of the inverter and into databases for graphing etc. Processing this data into a JSON hash makes it easier for consumers to process without needing to know too many internal inverter technical details.
+
+## `lxp/cmd/$datalog/read/param/X`, payload = *empty*
+
+Read datalogger parameter X. The unprocessed reply will appear in `lxp/$datalog/param/X`. Depending on which parameter you're reading, this may need further post-processing to make sense.
+
+TODO: separate doc with known parameters? For now only 0 is known to work, which is the interval between inputs being published, in seconds.
+
+## `lxp/cmd/$datalog/set/hold/X`, payload = *int*
+
+Set holding register X to the value in the payload, which should be a 16-bit integer.
+
+
+## `lxp/cmd/$datalog/set/param/X`, payload = *int* (added in v0.10)
+
+Set datalogger parameter X to the value in the payload, which should be a 16-bit integer. Do not do this unless you know what you are doing. Datalogger parameters are largely unknown and untested.
+
+The only verified parameter is 0, which is the interval in seconds between automated inputs broadcasting.
