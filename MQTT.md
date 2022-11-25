@@ -86,18 +86,28 @@ Enable or disable immediate forced discharging.
 
 Send an integer in the range 0-100 (%) to this to set the global system charge rate. 100% is full power (3.6kW or whatever your inverter is rated at).
 
+This is exactly equivalent to writing the value to holding register 64.
+
 ## `lxp/cmd/$datalog/set/discharge_rate_pct`, payload = *percent*
 
 Send an integer in the range 0-100 (%) to this to set the global system discharge rate. 100% is full power (3.6kW or whatever your inverter is rated at).
+
+This is exactly equivalent to writing the value to holding register 65.
 
 ## `lxp/cmd/$datalog/set/ac_charge_rate_pct`, payload = *percent*
 
 Send an integer in the range 0-100 (%) to this to set the charge rate when AC charging (from the grid).  100% is full power (3.6kW or whatever your inverter is rated at).
 
+This is exactly equivalent to writing the value to holding register 66.
+
 ## `lxp/cmd/$datalog/set/ac_charge_soc_limit_pct`, payload = *percent*
 
 Send an integer in the range 0-100 (%) to this to set the battery SOC at which AC charging will stop.
 
+This is exactly equivalent to writing the value to holding register 67.
+
 ## `lxp/cmd/$datalog/set/discharge_cutoff_soc_limit_pct `, payload = *percent*
 
 Send an integer in the range 0-100 (%) to this to set the battery SOC at which discharging will stop.
+
+This is exactly equivalent to writing the value to holding register 105.
