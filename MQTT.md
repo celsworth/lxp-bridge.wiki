@@ -9,6 +9,13 @@ If you have not read [[Inverter Basics|Inverter-Basics]] yet, that is suggested 
 
 TODO.
 
+List of topics to cover:
+
+* `lxp/$datalog/hold/X`
+* `lxp/$datalog/hold/X/bits` (from v0.10)
+* `lxp/$datalog/input/X`
+* `lxp/$datalog/inputs/X`
+* `lxp/$datalog/param/X`
 
 # Control
 
