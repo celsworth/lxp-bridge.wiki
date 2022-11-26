@@ -2,7 +2,6 @@
 
 This is a list of holding registers on the inverter. All these registers are read-write. Register numbers are in decimal.
 
-Note that the units below represent the raw registers.
 
 
 | Register | Register         | Unit | Description |
