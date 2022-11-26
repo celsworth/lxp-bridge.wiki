@@ -5,3 +5,50 @@ List of topics to cover:
 * `lxp/$datalog/input/X` (added in v0.10)
 * `lxp/$datalog/inputs/X`
 * `lxp/$datalog/param/X`
+
+lxp-bridge publishes MQTT messages translating most packets it sees from the inverter (there are a couple of exceptions, heartbeat packets for instance don't produce an MQTT message).
+
+## `lxp/$datalog/hold/X`, payload = *int*
+
+Published when we see the contents of holding register X. X is known to run between 0-119 but newer inverter models may have more.
+
+The payload of these messages is a raw unprocessed value. This means it can be a bitwise register containing many values, or only part of a value composed up of multiple registers. It may also be an odd unit, for example a few registers are expressed as 0.1V, so 2415 = 241.5V.
+
+A list of registers can be found in [[List of Holding Registers|Holdings]].
+
+
+## `lxp/$datalog/hold/X/bits`, payload = *JSON*
+
+Published when we see the contents of holding register 21 or 110 currently. These are the aforementioned bitwise registers.
+
+Example for register 21:
+
+```json
+{
+ "eps_en":true,
+ "ovf_load_derate_en":false,
+ "drms_en":true,
+ "lvrt_en":false,
+ "anti_island_en":true,
+ "neutral_detect_en":false,
+ "grid_on_power_ss_en":true,
+ "ac_charge_en":true,
+ "sw_seamless_en":true,
+ "set_to_standby":true,
+ "forced_discharge_en":false,
+ "forced_charge_en":false,
+ "iso_en":true,
+ "gfci_en":true,
+ "dci_en":true,
+ "feed_in_grid_en":true
+}
+```
+
+Example for register 110:
+```json
+{
+ "ub_pv_grid_off_en":false,
+ "ub_run_without_grid":true,
+ "ub_micro_grid_en":false
+}
+```
