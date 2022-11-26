@@ -59,6 +59,16 @@ Note that these are only published if the [[configuration option| Configuration#
 
 The payload of these messages is a raw unprocessed value. This means it can be a bitwise register containing many values, or only part of a value composed up of multiple registers. It may also be an odd unit, for example a few registers are expressed as 0.1V, so 2415 = 241.5V.
 
+## `lxp/$datalog/inputs/X`, payload = *JSON*
+
+These are JSON dumps of input registers, which depending on your inverter/firmware, can either come as dumps of registers 0-39 / 40-79 / 80-119, or 0-127 all at once.
+
+* In the former case, you'll get `lxp/$datalog/inputs/1` (and `2`, and `3`). At the same time as `3` is published, you'll also get `lxp/$datalog/inputs/all` which merges all 3 prior JSON hashes.
+* In the latter case, newer inverters will only result in the `lxp/$datalog/inputs/all` message being published.
+
+
+TODO..
+
 ## `lxp/$datalog/param/X`, payload = *int*
 
 Published when we see the contents of datalogger parameter X.
