@@ -54,3 +54,9 @@ Example for register 110:
  "ub_micro_grid_en":false
 }
 ```
+
+## `lxp/$datalog/input/X`, payload = *int*
+
+Published when we see the contents of input register X. X is known to run between 0-119 but newer inverter models may have more.
+
+The payload of these messages is a raw unprocessed value. This means it can be a bitwise register containing many values, or only part of a value composed up of multiple registers. It may also be an odd unit, for example a few registers are expressed as 0.1V, so 2415 = 241.5V.
