@@ -17,7 +17,7 @@ The payload of these messages is a raw unprocessed value. This means it can be a
 A list of registers can be found in [[List of Holding Registers|Holdings]].
 
 
-## `lxp/$datalog/hold/X/bits`, payload = *JSON*
+## `lxp/$datalog/hold/X/bits`, payload = *JSON* (added in v0.10)
 
 Published when we see the contents of holding register 21 or 110 currently. These are the aforementioned bitwise registers.
 
