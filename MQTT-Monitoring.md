@@ -59,6 +59,6 @@ Example for register 110:
 
 Published when we see the contents of input register X. X is known to run between 0-119 but newer inverter models may have more.
 
-Note that these are only published if the configuration option `mqtt.publish_individual_input` is set to `true`.
+Note that these are only published if the [[configuration option| Configuration#mqtt]] `mqtt.publish_individual_input` is set to `true`. This is because inputs are published quite a lot so this can get quite noisy.
 
 The payload of these messages is a raw unprocessed value. This means it can be a bitwise register containing many values, or only part of a value composed up of multiple registers. It may also be an odd unit, for example a few registers are expressed as 0.1V, so 2415 = 241.5V.
