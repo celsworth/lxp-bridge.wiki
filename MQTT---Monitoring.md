@@ -21,6 +21,8 @@ A list of registers can be found in [[List of Holding Registers|Holdings]].
 
 Published when we see the contents of holding register 21 or 110 currently. These are the aforementioned bitwise registers.
 
+These contain a breakdown of the bits in these registers into a more useful format.
+
 Example for register 21:
 
 ```json
