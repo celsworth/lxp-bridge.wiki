@@ -12,8 +12,8 @@ TODO.
 List of topics to cover:
 
 * `lxp/$datalog/hold/X`
-* `lxp/$datalog/hold/X/bits` (from v0.10)
-* `lxp/$datalog/input/X`
+* `lxp/$datalog/hold/X/bits` (added in v0.10)
+* `lxp/$datalog/input/X` (added in v0.10)
 * `lxp/$datalog/inputs/X`
 * `lxp/$datalog/param/X`
 
@@ -46,7 +46,7 @@ If you provide a payload, it should be an integer which indicates the number of 
 
 Registers start at 0 and can go all the way up to 200 depending on your inverter model (some newer models or firmwares may go higher)
 
-## `lxp/cmd/$datalog/read/input/X`, where X is 0 - 119, payload = *optional int*
+## `lxp/cmd/$datalog/read/input/X`, where X is 0 - 119, payload = *optional int* (added in v0.10)
 
 Read input register X. The unprocessed contents of the register will appear in `lxp/$datalog/input/X`. Depending on which register you're reading, this may need further post-processing to make sense.
 
