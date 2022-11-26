@@ -7,15 +7,8 @@ If you have not read [[Inverter Basics|Inverter-Basics]] yet, that is suggested 
 
 # Monitoring
 
-TODO.
+This describes messages that lxp-bridge sends to the broker when the inverter sends us data. See [[MQTT - Monitoring|MQTT-Monitoring]].
 
-List of topics to cover:
-
-* `lxp/$datalog/hold/X`
-* `lxp/$datalog/hold/X/bits` (added in v0.10)
-* `lxp/$datalog/input/X` (added in v0.10)
-* `lxp/$datalog/inputs/X`
-* `lxp/$datalog/param/X`
 
 # Control
 
