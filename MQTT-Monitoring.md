@@ -62,3 +62,9 @@ Published when we see the contents of input register X. X is known to run betwee
 Note that these are only published if the [[configuration option| Configuration#mqtt]] `mqtt.publish_individual_input` is set to `true`. This is because inputs are published quite a lot so this can get quite noisy.
 
 The payload of these messages is a raw unprocessed value. This means it can be a bitwise register containing many values, or only part of a value composed up of multiple registers. It may also be an odd unit, for example a few registers are expressed as 0.1V, so 2415 = 241.5V.
+
+## `lxp/$datalog/param/X`, payload = *int* (added in v0.10)
+
+Published when we see the contents of datalogger parameter X.
+
+These are largely unknown; the only parameter we're sure of is 0, which is the interval between power data broadcasts from the inverter. This has been successfully set as low as 20 seconds, but doesn't seem to accept anything lower.
