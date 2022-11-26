@@ -59,7 +59,7 @@ Note that these are only published if the [[configuration option| Configuration#
 
 The payload of these messages is a raw unprocessed value. This means it can be a bitwise register containing many values, or only part of a value composed up of multiple registers. It may also be an odd unit, for example a few registers are expressed as 0.1V, so 2415 = 241.5V.
 
-## `lxp/$datalog/param/X`, payload = *int* (added in v0.10)
+## `lxp/$datalog/param/X`, payload = *int*
 
 Published when we see the contents of datalogger parameter X.
 
