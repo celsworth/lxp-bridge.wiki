@@ -62,6 +62,7 @@ These are JSON dumps of input registers, which depending on your inverter/firmwa
 * In the former case, you'll get `lxp/$datalog/inputs/1` (and `2`, and `3`). At the same time as `3` is published, you'll also get `lxp/$datalog/inputs/all` which merges all 3 prior JSON hashes.
 * In the latter case, newer inverters will only result in the `lxp/$datalog/inputs/all` message being published.
 
+Therefore, depending on your inverter, it's usually probably best to use the `all` topic and ignore the `1`/`2`/`3` if they're present (and they may eventually be removed).
 
 TODO..
 
