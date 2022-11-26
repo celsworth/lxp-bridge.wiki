@@ -1,10 +1,6 @@
 List of topics to cover:
 
-* `lxp/$datalog/hold/X`
-* `lxp/$datalog/hold/X/bits` (added in v0.10)
-* `lxp/$datalog/input/X` (added in v0.10)
 * `lxp/$datalog/inputs/X`
-* `lxp/$datalog/param/X`
 
 lxp-bridge publishes MQTT messages translating most packets it sees from the inverter (there are a couple of exceptions, heartbeat packets for instance don't produce an MQTT message).
 
