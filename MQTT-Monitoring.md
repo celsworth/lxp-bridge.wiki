@@ -57,14 +57,21 @@ The payload of these messages is a raw unprocessed value. This means it can be a
 
 ## `lxp/$datalog/inputs/X`, payload = *JSON*
 
-These are JSON dumps of input registers, which depending on your inverter/firmware, can either come as dumps of registers 0-39 / 40-79 / 80-119, or 0-127 all at once.
+These are JSON hashes of input registers, which depending on your inverter/firmware, can either come as dumps of registers 0-39 / 40-79 / 80-119, or 0-127 all at once.
 
 * In the former case, you'll get `lxp/$datalog/inputs/1` (and `2`, and `3`). At the same time as `3` is published, you'll also get `lxp/$datalog/inputs/all` which merges all 3 prior JSON hashes.
 * In the latter case, newer inverters will only result in the `lxp/$datalog/inputs/all` message being published.
 
 Therefore, depending on your inverter, it's usually probably best to use the `all` topic and ignore the `1`/`2`/`3` if they're present (and they may eventually be removed).
 
-TODO..
+For details of what you'll see in these JSON hashes, see [[List of Input Registers|Inputs]].
+
+Remember - if you have an inverter that sends these registers in 3 batches:
+
+  * any register in the 0-39 range will be in `inputs/1`
+  * .. 40-79 will be in `inputs/2`
+  * .. 80-119 will be in `inputs/3`
+
 
 ## `lxp/$datalog/param/X`, payload = *int*
 
