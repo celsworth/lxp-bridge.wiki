@@ -8,7 +8,7 @@
 * [[FAQ]]
 * Technical
   * [[Inverter Basics|Inverter-Basics]]
-  * [[List of Hold Registers|Holdings]]
+  * [[List of Holding Registers|Holdings]]
   * [[List of Input Registers|Inputs]]
   * [[Clock Synchronization|Clock-Synchronization]]
   * [[TCP Packet Spec|TCP-Packet-Spec]]
