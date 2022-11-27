@@ -2,7 +2,7 @@ inverters:
 - enabled: true
   host: 192.168.1.30
   port: 8000
-  serial: 210201
+  serial: 2102013214
   datalog: BA12090258
   heartbeats: false
 
