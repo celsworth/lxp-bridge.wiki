@@ -37,7 +37,7 @@ The `state_topic` honours the `namespace` setting from configuration; if you cha
 
 From v0.10, an improvement to the structure of these messages has been made.
 
-They are now published to a new topic, such as `homeassistant/sensor/lxp_ 3333333333/soc/config`
+They are now published to a new topic, such as `homeassistant/sensor/lxp_3333333333/soc/config`
 
 And have the following content:
 
