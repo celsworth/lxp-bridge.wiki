@@ -49,6 +49,6 @@ And have the following content:
   "state_class":"measurement",
   "value_template":"{{ value_json.soc }}",
   "unit_of_measurement":"%",
-  "unique_id":"lxp_ 3333333333_soc",
+  "unique_id":"lxp_3333333333_soc",
   "device":{"manufacturer":"LuxPower","name":"lxp_3333333333","identifiers":["lxp_3333333333"]}
 }
