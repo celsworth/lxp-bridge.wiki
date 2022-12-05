@@ -51,7 +51,7 @@ The full list of registers can be found in [[Inputs|Inputs]].
 
 Prompt the inverter to broadcast a set of input registers.
 
-X can be 1-3. `1` corresponds to input registers 0-39, `2` is 40-79, and `3` is 80-119. It is not possible to read individual input registers, you need to read a set of 40 at a time.
+X can be 1-3. `1` corresponds to input registers 0-39, `2` is 40-79, and `3` is 80-119.
 
 These get published every few minutes anyway (assuming the inverter gets a heartbeat response - see [[the section in Inverter Basics|Inverter-Basics#heartbeats]]) but with this you can read them on-demand. The *processed* contents appear in `lxp/$datalog/inputs/X` as a JSON hash.
 
