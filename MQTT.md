@@ -75,7 +75,7 @@ See also `lxp/cmd/$datalog/set/ac_charge/$x`.
 
 ## `lxp/cmd/$datalog/read/charge_priority/X`, payload = *empty* (added in v0.10)
 
-Read the holding registers associated with Forced Charging schedule X (1-3) and publish them as a formatted JSON string, like so:
+Read the holding registers associated with Charge Priority schedule X (1-3) and publish them as a formatted JSON string, like so:
 
 ```
 => {"start":"20:00", "end":"21:00"}
@@ -122,7 +122,7 @@ Set a start/end schedule for AC Charging. The inverter has 3 such pairs, so $x c
 
 ## `lxp/cmd/$datalog/set/charge_priority`, payload = *boolean*
 
-Enable or disable forced charging.
+Enable or disable priority charging.
 
 ## `lxp/cmd/$datalog/set/charge_priority/$x`, payload = *JSON* (added in v0.10)
 
