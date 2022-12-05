@@ -5,12 +5,12 @@ This page talks about how lxp-bridge interacts with MQTT. All the topics referen
 If you have not read [[Inverter Basics|Inverter-Basics]] yet, that is suggested first to understand what we mean by `hold` and `input` etc.
 
 
-# Monitoring
+# Publishes
 
-This describes messages that lxp-bridge sends to the broker when the inverter sends us data. See [[MQTT - Monitoring|MQTT-Monitoring]].
+This describes messages that lxp-bridge sends to the broker when the inverter sends us data. See [[MQTT - Publishes|MQTT-Publishes]].
 
 
-# Control
+# Subscriptions
 
 lxp-bridge subscribes to MQTT topics under `lxp/cmd/`. The next part of the topic is the datalogger serial number *or* the special keyword `all`. If you use `all`, the message will be transmitted to all connected inverters. The examples below use `$datalog` as a placeholder.
 

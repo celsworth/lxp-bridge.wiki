@@ -3,7 +3,7 @@
   * [[Inverter Setup|Inverter-Setup]]
 * [[Configuration]]
 * [[MQTT]]
-  * [[Monitoring|MQTT-Monitoring]]
+  * [[Publishes|MQTT-Publishes]]
   * [[Home Assistant|MQTT-Home-Assistant]]
 * [[FAQ]]
 * Technical
