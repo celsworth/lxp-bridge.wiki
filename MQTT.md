@@ -86,15 +86,6 @@ Set a start/end time pair for AC Charging. The inverter has 3 such pairs, so $x 
 {"start":"20:00", "end":"21:00"}
 ```
 
-## `lxp/cmd/$datalog/set/forced_discharge/$x`, payload = *JSON* (added in v0.10)
-
-Set a start/end time pair for Forced Discharging. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
-
-```json
-{"start":"20:00", "end":"21:00"}
-```
-
-
 ## `lxp/cmd/$datalog/set/forced_charge`, payload = *boolean*
 
 Enable or disable forced charging.
@@ -102,6 +93,14 @@ Enable or disable forced charging.
 ## `lxp/cmd/$datalog/set/forced_charge/$x`, payload = *JSON* (added in v0.10)
 
 Set a start/end time pair for Forced Charging. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
+
+```json
+{"start":"20:00", "end":"21:00"}
+```
+
+## `lxp/cmd/$datalog/set/forced_discharge/$x`, payload = *JSON* (added in v0.10)
+
+Set a start/end time pair for Forced Discharging. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
 
 ```json
 {"start":"20:00", "end":"21:00"}
