@@ -39,9 +39,9 @@ If you provide a payload, it should be an integer which indicates the number of 
 
 Registers start at 0 and can go all the way up to 200 depending on your inverter model (some newer models or firmwares may go higher)
 
-## `lxp/cmd/$datalog/read/input/X`, where X is 0 - 119, payload = *optional int* (added in v0.10)
+## `lxp/cmd/$datalog/read/input/X`, payload = *optional int* (added in v0.10)
 
-Read input register X. The unprocessed contents of the register will appear in `lxp/$datalog/input/X`. Depending on which register you're reading, this may need further post-processing to make sense.
+Read input register X, where X should be 0 - 119. The unprocessed contents of the register will appear in `lxp/$datalog/input/X`. Depending on which register you're reading, this may need further post-processing to make sense.
 
 If you provide a payload, it should be an integer which indicates the number of registers to read.
 
