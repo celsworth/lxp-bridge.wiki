@@ -76,11 +76,36 @@ The only verified parameter is 0, which is the interval in seconds between autom
 
 ## `lxp/cmd/$datalog/set/ac_charge`, payload = *boolean*
 
-Enable or disable AC Charging. Note that if you have AC Charge schedules set, this may not immediately actually start charging. This can be seen in registers 68 - 73 - AC_CHARGE_START_HOUR, AC_CHARGE_START_MINUTE, AC_CHARGE_END_HOUR, and AC_CHARGE_END_MINUTE (and _1 and _2). [TODO: provide easy ways to set these!]
+Enable or disable AC Charging. Note that if you have AC Charge schedules set, this may not immediately actually start charging. This can be seen in registers 68 - 73 - AC_CHARGE_START_HOUR, AC_CHARGE_START_MINUTE, AC_CHARGE_END_HOUR, and AC_CHARGE_END_MINUTE (and _1 and _2). See the next section (`lxp/cmd/$datalog/set/ac_charge/$x`) for a way to set these easily.
 
-## `lxp/cmd/$datalog/set/forced_discharge`, payload = *boolean*
+## `lxp/cmd/$datalog/set/ac_charge/$x`, payload = *JSON* (added in v0.10)
 
-Enable or disable immediate forced discharging.
+Set a start/end time pair for AC Charging. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
+
+```json
+{"start":"20:00", "end":"21:00"}
+```
+
+## `lxp/cmd/$datalog/set/forced_discharge/$x`, payload = *JSON* (added in v0.10)
+
+Set a start/end time pair for Forced Discharging. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
+
+```json
+{"start":"20:00", "end":"21:00"}
+```
+
+
+## `lxp/cmd/$datalog/set/forced_charge`, payload = *boolean*
+
+Enable or disable forced charging.
+
+## `lxp/cmd/$datalog/set/forced_charge/$x`, payload = *JSON* (added in v0.10)
+
+Set a start/end time pair for Forced Charging. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
+
+```json
+{"start":"20:00", "end":"21:00"}
+```
 
 ## `lxp/cmd/$datalog/set/charge_rate_pct`, payload = *percent*
 
