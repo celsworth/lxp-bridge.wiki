@@ -73,6 +73,26 @@ Read the holding registers associated with AC Charge schedule X (1-3) and publis
 
 See also `lxp/cmd/$datalog/set/ac_charge/$x`.
 
+## `lxp/cmd/$datalog/read/forced_charge/X`, payload = *empty* (added in v0.10)
+
+Read the holding registers associated with Forced Charging schedule X (1-3) and publish them as a formatted JSON string, like so:
+
+```
+=> {"start":"20:00", "end":"21:00"}
+```
+
+See also `lxp/cmd/$datalog/set/forced_charge/$x`.
+
+## `lxp/cmd/$datalog/read/forced_discharge/X`, payload = *empty* (added in v0.10)
+
+Read the holding registers associated with Forced Discharging schedule X (1-3) and publish them as a formatted JSON string, like so:
+
+```
+=> {"start":"20:00", "end":"21:00"}
+```
+
+See also `lxp/cmd/$datalog/set/forced_discharge/$x`.
+
 ## `lxp/cmd/$datalog/set/hold/X`, payload = *int*
 
 Set holding register X to the value in the payload, which should be a 16-bit integer.
@@ -88,7 +108,9 @@ The only verified parameter is 0, which is the interval in seconds between autom
 
 Enable or disable AC Charging. 
 
-Note that if you have AC Charge schedules set, this may not immediately actually start charging. This can be seen in registers 68 - 73 - AC_CHARGE_START_HOUR, AC_CHARGE_START_MINUTE, AC_CHARGE_END_HOUR, and AC_CHARGE_END_MINUTE (and _1 and _2). See the next section (`lxp/cmd/$datalog/set/ac_charge/$x`) for a way to set these easily.
+Note that if you have AC Charge schedules set, this may not immediately actually start charging.
+
+This can be seen in registers 68 - 73 - AC_CHARGE_START_HOUR, AC_CHARGE_START_MINUTE, AC_CHARGE_END_HOUR, and AC_CHARGE_END_MINUTE (and _1 and _2). See the next section (`lxp/cmd/$datalog/set/ac_charge/$x`) for a way to set these easily.
 
 ## `lxp/cmd/$datalog/set/ac_charge/$x`, payload = *JSON* (added in v0.10)
 
