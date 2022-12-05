@@ -164,7 +164,7 @@ Send an integer in the range 0-100 (%) to this to set the battery SOC at which A
 
 This is exactly equivalent to writing the value to holding register 67.
 
-## `lxp/cmd/$datalog/set/discharge_cutoff_soc_limit_pct `, payload = *percent*
+## `lxp/cmd/$datalog/set/discharge_cutoff_soc_limit_pct`, payload = *percent*
 
 Send an integer in the range 0-100 (%) to this to set the battery SOC at which discharging will stop.
 
