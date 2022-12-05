@@ -30,7 +30,7 @@ Example for register 21:
  "sw_seamless_en":true,
  "set_to_standby":true,
  "forced_discharge_en":false,
- "forced_charge_en":false,
+ "charge_priority_en":false,
  "iso_en":true,
  "gfci_en":true,
  "dci_en":true,

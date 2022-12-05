@@ -73,7 +73,7 @@ Read the holding registers associated with AC Charge schedule X (1-3) and publis
 
 See also `lxp/cmd/$datalog/set/ac_charge/$x`.
 
-## `lxp/cmd/$datalog/read/forced_charge/X`, payload = *empty* (added in v0.10)
+## `lxp/cmd/$datalog/read/charge_priority/X`, payload = *empty* (added in v0.10)
 
 Read the holding registers associated with Forced Charging schedule X (1-3) and publish them as a formatted JSON string, like so:
 
@@ -81,7 +81,7 @@ Read the holding registers associated with Forced Charging schedule X (1-3) and 
 => {"start":"20:00", "end":"21:00"}
 ```
 
-See also `lxp/cmd/$datalog/set/forced_charge/$x`.
+See also `lxp/cmd/$datalog/set/charge_priority/$x`.
 
 ## `lxp/cmd/$datalog/read/forced_discharge/X`, payload = *empty* (added in v0.10)
 
@@ -120,13 +120,13 @@ Set a start/end schedule for AC Charging. The inverter has 3 such pairs, so $x c
 {"start":"20:00", "end":"21:00"}
 ```
 
-## `lxp/cmd/$datalog/set/forced_charge`, payload = *boolean*
+## `lxp/cmd/$datalog/set/charge_priority`, payload = *boolean*
 
 Enable or disable forced charging.
 
-## `lxp/cmd/$datalog/set/forced_charge/$x`, payload = *JSON* (added in v0.10)
+## `lxp/cmd/$datalog/set/charge_priority/$x`, payload = *JSON* (added in v0.10)
 
-Set a start/end schedule for Forced Charging. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
+Set a start/end schedule for Priority Charging. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
 
 ```json
 {"start":"20:00", "end":"21:00"}
