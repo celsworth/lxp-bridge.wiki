@@ -63,6 +63,16 @@ Read datalogger parameter X. The unprocessed reply will appear in `lxp/$datalog/
 
 TODO: separate doc with known parameters? For now only 0 is known to work, which is the interval between inputs being published, in seconds.
 
+## `lxp/cmd/$datalog/read/ac_charge/X`, payload = *empty* (added in v0.10)
+
+Read the holding registers associated with AC Charge schedule X (1-3) and publish them as a formatted JSON string, like so:
+
+```
+=> {"start":"20:00", "end":"21:00"}
+```
+
+See also `lxp/cmd/$datalog/set/ac_charge/$x`.
+
 ## `lxp/cmd/$datalog/set/hold/X`, payload = *int*
 
 Set holding register X to the value in the payload, which should be a 16-bit integer.
