@@ -15,7 +15,9 @@ The `prefix` shown here defaults to `homeassistant`, and is used as the first co
 
 The `sensors` key can list individual sensors to tell HA about (see the `JSON Key` column in [[List of Inverter Input Registers|Inputs]]) or alternatively the special value `all` will send a message for every input register in the MQTT messages.
 
-Assuming a datalogger serial number of `3333333333`, these messages are published to topics such as `homeassistant/sensor/3333333333_soc/config` and look like this:
+The `switches` key can be any/all of `ac_charge`, `charge_priority`, `forced_discharge`. These can be used to easily configure HA to control the appropriate configuration of the inverter.
+
+Assuming a datalogger serial number of `3333333333`, these messages are published to topics such as `homeassistant/sensor/3333333333_soc/config` and look a bit like this:
 
 ```json
 {
