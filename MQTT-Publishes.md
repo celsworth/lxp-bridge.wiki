@@ -19,31 +19,31 @@ Example for register 21:
 
 ```json
 {
- "eps_en":true,
- "ovf_load_derate_en":false,
- "drms_en":true,
- "lvrt_en":false,
- "anti_island_en":true,
- "neutral_detect_en":false,
- "grid_on_power_ss_en":true,
- "ac_charge_en":true,
- "sw_seamless_en":true,
- "set_to_standby":true,
- "forced_discharge_en":false,
- "charge_priority_en":false,
- "iso_en":true,
- "gfci_en":true,
- "dci_en":true,
- "feed_in_grid_en":true
+ "eps_en":"ON",
+ "ovf_load_derate_en":"OFF",
+ "drms_en":"ON",
+ "lvrt_en":"OFF",
+ "anti_island_en":"ON",
+ "neutral_detect_en":"OFF",
+ "grid_on_power_ss_en":"ON",
+ "ac_charge_en":"ON",
+ "sw_seamless_en":"ON",
+ "set_to_standby":"ON",
+ "forced_discharge_en":"OFF",
+ "charge_priority_en":"OFF",
+ "iso_en":"ON",
+ "gfci_en":"ON",
+ "dci_en":"ON",
+ "feed_in_grid_en":"ON"
 }
 ```
 
 Example for register 110:
 ```json
 {
- "ub_pv_grid_off_en":false,
- "ub_run_without_grid":true,
- "ub_micro_grid_en":false
+ "ub_pv_grid_off_en":"OFF",
+ "ub_run_without_grid":"ON",
+ "ub_micro_grid_en":"OFF"
 }
 ```
 
