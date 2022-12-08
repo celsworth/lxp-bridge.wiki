@@ -8,6 +8,7 @@ mqtt:
     enabled: true
     prefix: homeassistant
     sensors: all # or e_pv_all,v_bat,soc etc
+    switches: all # or ac_charge,charge_priority,forced_discharge
 ```
 
 The `prefix` shown here defaults to `homeassistant`, and is used as the first component of the discovery topics. This should normally be left as default as this is where a default HA installation expects them.
@@ -50,5 +51,6 @@ And have the following content:
   "value_template":"{{ value_json.soc }}",
   "unit_of_measurement":"%",
   "unique_id":"lxp_3333333333_soc",
-  "device":{"manufacturer":"LuxPower","name":"lxp_3333333333","identifiers":["lxp_3333333333"]}
+  "device":{"manufacturer":"LuxPower","name":"lxp_3333333333","identifiers":["lxp_3333333333"]},
+  "availability":{"topic":"lxp/LWT"}
 }
