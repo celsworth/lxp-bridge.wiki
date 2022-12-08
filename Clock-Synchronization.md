@@ -36,3 +36,5 @@ The next time I saw any behaviour related to this was a few hours later:
 So now at 11:19:24 the inverter thinks the time is 11:19:08. Still not great, but an improvement on the 2 minutes differential from before. I dare say they set it more accurately than this but its just drifted again in the time since. A bit odd that previously the inverter was running fast and now it seems to be running slow.
 
 From v0.7.0, lxp-bridge can synchronize the time on the inverter to your local clock, but this is disabled by default for now. See the `scheduler` section in the example config for obvious clues on how to enable it; the `cron` line is standard cron syntax (the default being every day at midnight local time).
+
+However, I think we're bumping into https://github.com/chronotope/chrono/issues/120 - if we fetch the inverter time during a DST transition hour, then try to construct a `Time` object out of it, lxp-bridge panics and crashes. Still working on ideas to fix this :(
