@@ -4,6 +4,7 @@ The configuration is done as subsection of `mqtt` like this:
 
 ```yaml
 mqtt:
+  [..]
   homeassistant:
     enabled: true
     prefix: homeassistant
