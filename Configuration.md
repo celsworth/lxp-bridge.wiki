@@ -81,6 +81,7 @@ mqtt:
     enabled: true
     prefix: homeassistant
     sensors: all # or e_pv_all,v_bat,soc etc
+    switches: all # or ac_charge,charge_priority,forced_discharge
 ```
 
 Configuration of your MQTT broker. This is not an array; only one MQTT broker is supported. [it could be a future improvement to support multiple; open an issue if you'd find this helpful]
@@ -99,13 +100,15 @@ Configuration of your MQTT broker. This is not an array; only one MQTT broker is
   The first element of the MQTT topic; this can be used to isolate multiple lxp-bridge instances, but generally can be left alone as `lxp`.
 * **publish_individual_input**:  (added in v0.10) _boolean_; defaults to false if not present  
   Determines whether to publish individual input registers seen from the inverter
-* **homeassistant**: an optional hash of the following: (see also [[here| MQTT-Home-Assistant]] for more details)
+* **homeassistant**: an optional hash of the following: (see also [[here|MQTT-Home-Assistant]] for more details)
   * **enabled**: _bool_; defaults to `true` if not present  
     Whether to send HomeAssistant auto-discovery MQTT messages on startup.
   * **prefix**: _string_; defaults to `homeassistant` if not present  
     The MQTT topic to start auto-discovery messages with.
   * **sensors**: _string_; defaults to `all` if not present  
     Either `all` or a comma-separated list of inputs sensors to include in auto-discovery messages.
+  * **switches**: (added in v0.10) _string_; defaults to `all` if not present  
+    Either `all` or a comma-separated list of switches to include in auto-discovery messages.
 
 See [[MQTT]] for details on how lxp-bridge uses MQTT.
 
