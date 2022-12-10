@@ -80,8 +80,6 @@ mqtt:
   homeassistant:
     enabled: true
     prefix: homeassistant
-    sensors: all # or e_pv_all,v_bat,soc etc
-    controls: all # or ac_charge,charge_priority,forced_discharge
 ```
 
 Configuration of your MQTT broker. This is not an array; only one MQTT broker is supported. [it could be a future improvement to support multiple; open an issue if you'd find this helpful]
@@ -105,10 +103,6 @@ Configuration of your MQTT broker. This is not an array; only one MQTT broker is
     Whether to send HomeAssistant auto-discovery MQTT messages on startup.
   * **prefix**: _string_; defaults to `homeassistant` if not present  
     The MQTT topic to start auto-discovery messages with.
-  * **sensors**: _string_; defaults to `all` if not present  
-    Either `all` or a comma-separated list of inputs sensors to include in auto-discovery messages.
-  * **controls**: (added in v0.10) _string_; defaults to `all` if not present  
-    Either `all` or a comma-separated list of controls to include in auto-discovery messages.
 
 See [[MQTT]] for details on how lxp-bridge uses MQTT.
 

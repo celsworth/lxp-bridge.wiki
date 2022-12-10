@@ -8,15 +8,9 @@ mqtt:
   homeassistant:
     enabled: true
     prefix: homeassistant
-    sensors: all # or e_pv_all,v_bat,soc etc
-    controls: all # or ac_charge,charge_priority,forced_discharge
 ```
 
 The `prefix` shown here defaults to `homeassistant`, and is used as the first component of the discovery topics. This should normally be left as default as this is where a default HA installation expects them.
-
-The `sensors` key can list individual sensors to tell HA about (see the `JSON Key` column in [[List of Inverter Input Registers|Inputs]]) or alternatively the special value `all` will send a message for every input register in the MQTT messages.
-
-The `controls` key can be any/all of `ac_charge`, `charge_priority`, `forced_discharge`. These can be used to easily configure HA to control the appropriate configuration of the inverter.
 
 Assuming a datalogger serial number of `3333333333`, these messages are published to topics such as `homeassistant/sensor/3333333333_soc/config` and look a bit like this:
 
