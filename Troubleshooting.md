@@ -1,6 +1,6 @@
 ### Cobblestone Effect
 
-The Cobblestone Effect can sometimes be seen after a forced charge event. Power continues to be drawn to satisfy base load but the batteries do not charge.
+The Cobblestone Effect can sometimes be seen after a forced charge event. Power continues to be drawn to satisfy base load although the batteries do not charge.
 
 ![Inverter Behaviour](https://user-images.githubusercontent.com/13579277/214092333-691653a5-ae00-4d57-b1f2-e8a9b1f079f6.png)
 
