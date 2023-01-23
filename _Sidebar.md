@@ -6,6 +6,7 @@
   * [[Publishes|MQTT-Publishes]]
   * [[Home Assistant|MQTT-Home-Assistant]]
 * [[FAQ]]
+  * [[Troubleshooting Troubleshooting]]
 * Technical
   * [[Inverter Basics|Inverter-Basics]]
   * [[List of Holding Registers|Holdings]]
