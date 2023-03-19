@@ -22,8 +22,8 @@ The `JSON Key` column reflects the name of keys we give each register in JSON, a
 | 13       | v_ac_s       | 0.1V | Phase voltage of Grid S |
 | 14       | v_ac_t       | 0.1V | Phase voltage of Grid T |
 | 15       | f_ac         | 0.01Hz | Grid frequency |
-| 17       | p_rec        | W | Active AC charge power |
 | 16       | p_inv        | W | Active inverter power |
+| 17       | p_rec        | W | Active AC charge power |
 | 18       |              | 0.01A | Inductor current RMS (not exposed in lxp-bridge yet) |
 | 19       | pf           | 0.001 | Grid power factor |
 | 20       | v_eps_r      | 0.1V | Voltage of EPS output R |
