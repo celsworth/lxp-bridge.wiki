@@ -12,6 +12,7 @@ inverters:
   serial: 5555555555
   datalog: 2222222222
   heartbeats: false
+  publish_holdings_on_connect: false
 ```
 
 This is an array of inverters to connect to. It's an array as some people have multiple inverters (you can configure them in parallel). It's fine to have only one entry here, as shown above.
@@ -28,6 +29,9 @@ This is an array of inverters to connect to. It's an array as some people have m
   Your datalogger's serial number. See below.
 * **heartbeats**: _boolean_; defaults to `false` if not present (*added in v0.9*)  
   Whether to respond to heartbeats sent by the inverter. See [[the section in Inverter Basics|Inverter-Basics#heartbeats]].
+* **publish_holdings_on_connect**: _boolean_; defaults to `false` if not present (*added in v0.10*)  
+  Whether to request and publish holding values to MQTT when lxp-bridge starts. This is useful for HA to be notified of the current values of registers to avoid it displaying "unknown".
+
 
 ### Serial Numbers
 
