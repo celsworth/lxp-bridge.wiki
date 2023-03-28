@@ -1,5 +1,7 @@
 lxp-bridge publishes MQTT messages translating most packets it sees from the inverter (there are a couple of exceptions, heartbeat packets for instance don't produce an MQTT message).
 
+Since v0.10, messages for holding registers (`lxp/$datalog/hold/X` and `lxp/$datalog/hold/X/bits`) are published to the broker with the *retain* bit set.
+
 ## `lxp/$datalog/hold/X`, payload = *int*
 
 Published when we see the contents of holding register X. X is known to run between 0-119 but newer inverter models may have more.
