@@ -62,6 +62,6 @@ Modify the `inverter` section of the config, like so:
 ```yaml
 inverters:
 - enabled: true
-[..]
+  [..]
   publish_holdings_on_connect: true  
 ```
