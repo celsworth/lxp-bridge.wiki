@@ -30,8 +30,7 @@ This tells HomeAssistant that it can watch the topic `lxp/3333333333/inputs/all`
 
 The `state_topic` honours the `namespace` setting from configuration; if you change it then new discovery messages will need to be sent for HA to continue seeing data.
 
-
-# Update from v0.10
+## Update from v0.10
 
 From v0.10, an improvement to the structure of these messages has been made.
 
@@ -65,3 +64,40 @@ inverters:
   [..]
   publish_holdings_on_connect: true  
 ```
+
+## List of sensors
+
+TODO; see [the source code](https://github.com/celsworth/lxp-bridge/blob/master/src/home_assistant.rs) for now
+
+## List of controls
+
+The controls are grouped by three broad areas of functionality - charging batteries from the grid; "charge priority"; and discharging the batteries back to the grid.
+
+As a general pattern, you need to specify a timeslot (the default value, `00:00-00:00`, means "never") before the on/off switches will do anything. For full manual control, or if you want to rely on Home Assistant automation, specify `00:00-23:59` as the timeslot and then toggle the on/off switches as desired.
+
+If you want to rely on the inverter scheduling charge and discharge periods itself, have the switches always enabled and specify the timeslots. If you've blocked access from the cloud platform, you should turn on the timesync scheduler, as the inverters' internal clocks tend to drift and they don't automatically account for DST.
+
+### AC Charge
+
+- AC Charge (switch)
+- System Charge Rate (percentage)
+- System Discharge Rate (percentage)
+- AC Charge Limit (percentage)
+- Charge From AC Lower Limit (percentage)
+- Charge From AC Upper Limit (percentage)
+- AC Charge Timeslot (1, 2, 3) (time period)
+
+### Charge Priority
+
+- Charge Priority (switch)
+- Forced Charge Limit (percentage)
+- Charge Priority Timeslot (1, 2, 3) (time period)
+
+### Forced Discharge
+
+- Forced Discharge (switch)
+- Forced Discharge Limit (percentage)
+- Discharge Cutoff (percentage)
+- Discharge Cutoff for EPS (percentage)
+- Forced Discharge Timeslot (1, 2, 3) (time period)
+
