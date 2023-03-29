@@ -51,3 +51,17 @@ And have the following content:
   "device":{"manufacturer":"LuxPower","name":"lxp_3333333333","identifiers":["lxp_3333333333"]},
   "availability":{"topic":"lxp/LWT"}
 }
+```
+
+More controls have also been added.
+
+If you're relying on Home Assistant, consider configuring `lxp-bridge` to publish the value of all holding registers on startup. This means HA can show the correct value at all times, rather than sometimes showing `Unknown` until a control is first used.
+
+Modify the `inverter` section of the config, like so:
+
+```yaml
+inverters:
+- enabled: true
+[..]
+  publish_holdings_on_connect: true  
+```
