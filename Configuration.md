@@ -2,6 +2,19 @@ The configuration file is YAML; by default lxp-bridge expects to find it at `con
 
 There is no support for configuration re-loading; if you change it, restart lxp-bridge.
 
+## loglevel
+
+```yaml
+loglevel: info # can be trace / debug / info / warn / error / off
+```
+
+Added in v0.11. This sets the log filtering of lxp-bridge, which is written to stdout.
+
+By default this is `debug`, which will be used if the key is missing from the configuration.
+
+Before v0.11, you could set the `RUST_LOG` environment variable instead - this still works and will override whatever is set here.
+
+
 ## inverters
 
 ```yaml
