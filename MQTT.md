@@ -73,6 +73,16 @@ Read the holding registers associated with AC Charge schedule X (1-3) and publis
 
 See also `lxp/cmd/$datalog/set/ac_charge/$x`.
 
+## `lxp/cmd/$datalog/read/ac_first/X`, payload = *empty* (added in v0.11)
+
+Read the holding registers associated with AC First schedule X (1-3) and publish them as a formatted JSON string, like so:
+
+```
+=> {"start":"20:00", "end":"21:00"}
+```
+
+See also `lxp/cmd/$datalog/set/ac_first/$x`.
+
 ## `lxp/cmd/$datalog/read/charge_priority/X`, payload = *empty* (added in v0.10)
 
 Read the holding registers associated with Charge Priority schedule X (1-3) and publish them as a formatted JSON string, like so:
@@ -106,7 +116,7 @@ The only verified parameter is 0, which is the interval in seconds between autom
 
 ## `lxp/cmd/$datalog/set/ac_charge`, payload = *boolean*
 
-Enable or disable AC Charging. 
+Enable or disable AC Charging.
 
 Note that if you have AC Charge schedules set, this may not immediately actually start charging.
 
@@ -119,6 +129,15 @@ Set a start/end schedule for AC Charging. The inverter has 3 such pairs, so $x c
 ```json
 {"start":"20:00", "end":"21:00"}
 ```
+
+## `lxp/cmd/$datalog/set/ac_first/$x`, payload = *JSON* (added in v0.11)
+
+Set a start/end schedule for AC First. The inverter has 3 such pairs, so $x can be 1, 2, or 3. The payload should be a hash with `start` and `end` keys, and the values `HH:MM` format, like this:
+
+```json
+{"start":"20:00", "end":"21:00"}
+```
+
 
 ## `lxp/cmd/$datalog/set/charge_priority`, payload = *boolean*
 
