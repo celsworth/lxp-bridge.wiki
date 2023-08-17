@@ -22,7 +22,7 @@ Also see https://github.com/celsworth/lxp-bridge/blob/master/doc/LXP_REGISTERS.t
 |  16       | LANGUAGE | | |
 |  19       | DEVICE_TYPE | | |
 |  20       | PV_INPUT_MODE | | |
-|  21       | FUNCTIONS(?) | | Bitmask (see [Register 21](#Register_21), below) |
+|  21       | FUNCTIONS(?) | | Bitmask (see [Register 21](#Register-21), below) |
 |  22       | START_PV_VOLT | | |
 |  23       | CONNECT_TIME | | |
 |  24       | RECONNECT_TIME | | |
@@ -103,12 +103,13 @@ Also see https://github.com/celsworth/lxp-bridge/blob/master/doc/LXP_REGISTERS.t
 | 107 | LEAD_ACID_TEMPR_UPPER_LIMIT_DISCHG | | |
 | 108 | LEAD_ACID_TEMPR_LOWER_LIMIT_CHG | | |
 | 109 | LEAD_ACID_TEMPR_UPPER_LIMIT_CHG | | |
-| 110 | FUNCTIONS_GRID(?) | | Bitmask (see [Register 110](#Register_110) |
+| 110 | FUNCTIONS_GRID(?) | | Bitmask (see [Register 110](#Register-110)) |
 | 112 | SET_MASTER_OR_SLAVE | | |
 | 113 | SET_COMPOSED_PHASE | | |
 | 116 | P_TO_USER_START_DISCHG | | |
 | 118 | VBAT_START_DERATING | | |
 | 119 | | | This seems to be some sort of grid ct calibration offset to achieve true zero import/export. only seems to work in recent firmwares |
+| 120 | ST_SYS_ENABLE | | Bitmask (see [Register 120](#Register-120)) |
 | 122 | MAINTENANCE_COUNT | | |
 | 125 | SOC_LOW_LIMIT_EPS_DISCHG | | |
 | 137 | SPEC_LOAD_COMPENSATE | | |
@@ -172,3 +173,18 @@ Just like register 21, this is a set of functionality that can be individually s
 | `0x0004` | Micro grid enable |
 | `0x0002` | Fast zero export |
 | `0x0001` | PV without grid? (setting fails with error 3 (134 in dataframe second byte) |
+
+
+## Register 120
+
+Bit sparse on details here, this is just copied from the EG4 18kPV modbus protocol document. May only apply in newer inverters/firmwares.
+
+Details about bits 1-3 are summarised nicely in [this discussion post](https://github.com/celsworth/lxp-bridge/discussions/180#discussioncomment-6741940).
+
+| Bit | Values | Description |
+| - | - | - |
+| 0 | 0, 1 | HalfHourACChrStartEn |
+| 1 - 3 | 0 - 3 | ACChargeType : 0- disable; 1- according to time; 2- according to voltage; 3- according to SOC |
+| 4 - 5 | 0 - 2 | DischgCtrlType : 0- according to voltage; 1- according to SOC; 2- according to both |
+| 6 | 0, 1 | OnGridEODType : 0- according to voltage; 1- according to SOC |
+| 7 | 0, 1 | GenChargeType : 0- According to Battery voltage; 1- According to Battery SOC |
