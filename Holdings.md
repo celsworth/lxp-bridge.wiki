@@ -22,7 +22,7 @@ Also see https://github.com/celsworth/lxp-bridge/blob/master/doc/LXP_REGISTERS.t
 |  16       | LANGUAGE | | |
 |  19       | DEVICE_TYPE | | |
 |  20       | PV_INPUT_MODE | | |
-|  21       | FUNCTIONS(?) | | Bitmask (see [Register 21](#Register-21), below) |
+|  21       | FUNCTIONS(?) | | Bitmask (see [Register 21](#register-21), below) |
 |  22       | START_PV_VOLT | | |
 |  23       | CONNECT_TIME | | |
 |  24       | RECONNECT_TIME | | |
@@ -103,13 +103,13 @@ Also see https://github.com/celsworth/lxp-bridge/blob/master/doc/LXP_REGISTERS.t
 | 107 | LEAD_ACID_TEMPR_UPPER_LIMIT_DISCHG | | |
 | 108 | LEAD_ACID_TEMPR_LOWER_LIMIT_CHG | | |
 | 109 | LEAD_ACID_TEMPR_UPPER_LIMIT_CHG | | |
-| 110 | FUNCTIONS_GRID(?) | | Bitmask (see [Register 110](#Register-110)) |
+| 110 | FUNCTIONS_GRID(?) | | Bitmask (see [Register 110](#register-110)) |
 | 112 | SET_MASTER_OR_SLAVE | | |
 | 113 | SET_COMPOSED_PHASE | | |
 | 116 | P_TO_USER_START_DISCHG | | |
 | 118 | VBAT_START_DERATING | | |
 | 119 | | | This seems to be some sort of grid ct calibration offset to achieve true zero import/export. only seems to work in recent firmwares |
-| 120 | ST_SYS_ENABLE | | Bitmask (see [Register 120](#Register-120)) |
+| 120 | ST_SYS_ENABLE | | Bitmask (see [Register 120](#register-120)) |
 | 122 | MAINTENANCE_COUNT | | |
 | 125 | SOC_LOW_LIMIT_EPS_DISCHG | | |
 | 137 | SPEC_LOAD_COMPENSATE | | |
