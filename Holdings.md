@@ -6,6 +6,8 @@ As with input, each register is 16 bits. They seem to be arranged in banks of 40
 
 Also see https://github.com/celsworth/lxp-bridge/blob/master/doc/LXP_REGISTERS.txt
 
+Also see https://eg4electronics.com/wp-content/uploads/2023/06/EG4-18KPV-12LV-Modbus-Protocol.pdf
+
 | Register | Register         | Unit | Description |
 | -         | -                | - | - |
 |   0 - 1   | HOLD_MODEL       |   | |
