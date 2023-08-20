@@ -8,7 +8,7 @@ Packets to/from the inverter have a TCP header; I think this is actually specifi
 | 0      | 2      | Prefix (0xa1, 0x1a) |
 | 2      | 2      | Protocol version |
 | 4      | 2      | Packet length |
-| 6      | 1      | Address? |
+| 6      | 1      | Address? (this always seems to be `1`) |
 | 7      | 1      | TCP Function |
 | 8      | 10     | Datalog Serial Number |
 
@@ -41,7 +41,7 @@ This is the meat of communications with the inverter itself. This TCP Function i
 
 | Offset | Bytes  | Description |
 | - | - | - |
-| 0  | 1  | Address? |
+| 0  | 1  | Address (appears to be `0` when writing to inverter, `1` when reading from it) |
 | 1  | 1  | Device Function |
 | 2  | 10 | Inverter Serial Number |
 | 18 | 2 | Data Length |
