@@ -2,7 +2,7 @@ WIP
 
 ## TCP Header
 
-Packets to/from the inverter have a TCP header; I think this is actually specific to the datalogger stick, if you talk RS485 directly to the inverter (I've never tried), this part is probably not there.
+Packets to/from the inverter have an 18 byte TCP header; I think this is actually specific to the datalogger stick, if you talk RS485 directly to the inverter (I've never tried), this part is probably not there.
 
 | Offset | Bytes  | Description |
 | ------ | ------ | ----------- |
