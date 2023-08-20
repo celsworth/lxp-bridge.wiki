@@ -26,7 +26,7 @@ There are others, but they're a bit specialist (firmware updates etc I believe) 
 
 ## TCP Function 0xc1 - Heartbeats
 
-See above for more information on Heartbeats; these don't have any content and consist of a single zero byte after the above header, which simply represents a zero payload length, ie nothing follows it. I suspect this is datalogger-specific and doesn't actually talk to the inverter proper.
+Heartbeats don't have any content and consist of a single zero byte after the above header, which simply represents a zero payload length, ie nothing follows it. I suspect this is datalogger-specific and doesn't actually talk to the inverter proper.
 
 A complete heartbeat example (with redacted datalog serial number), might be: 
 
