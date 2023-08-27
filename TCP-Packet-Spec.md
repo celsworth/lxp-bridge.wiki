@@ -40,6 +40,8 @@ So protocol 2, `0x0d 0x00` length (13 bytes following this 0x00), `0x01` address
 
 This is the meat of communications with the inverter itself. This TCP Function is used for reading and writing holdings, and reading inputs. These offsets are reset to zero-based, but this all follows the header detailed above.
 
+> **FIXME**: this table might be wrong, actually I think there's two bytes of length at the start of this header!
+
 | Offset | Bytes  | Description |
 | - | - | - |
 | 0  | 1  | Address (appears to be `0` when writing to inverter, `1` when reading from it) |
