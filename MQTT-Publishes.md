@@ -63,7 +63,7 @@ These are "parsed" equivalents of `lxp/$datalog/input/X`. They are primarily use
 
 They only appear for certain values of `X` for now:
 
-* `0` is a string representing the current status, for example, if `input/0` is `0`, then this will be "Standby".
+* `0` is a string representing the current status, for example, if `input/0` is `0`, then this will be "Standby". (a full list can be found [[here Inputs#status]]
 * `fault_code` is a string representing the current fault code (these are derived from registers 60 and 61), for example, "E014: Bus short".
 * `warning_code` is a string representing the current warning code (these are derived from registers 62 and 63), for example, "W015: Battery reverse connection".
 
