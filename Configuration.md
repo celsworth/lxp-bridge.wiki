@@ -43,7 +43,7 @@ This is an array of inverters to connect to. It's an array as some people have m
 * **heartbeats**: _boolean_; defaults to `false` if not present (*added in v0.9*)  
   Whether to respond to heartbeats sent by the inverter. See [[the section in Inverter Basics|Inverter-Basics#heartbeats]].
 * **publish_holdings_on_connect**: _boolean_; defaults to `false` if not present (*added in v0.10*)  
-  Whether to request and publish holding values to MQTT when lxp-bridge starts. This is useful for HA to be notified of the current values of registers to avoid it displaying "unknown".
+  Whether to request and publish holding values to MQTT when lxp-bridge starts. This is useful for HA to be notified of the current values of registers to avoid it displaying "unknown". It is recommended to turn this on (it is only off by default to maintain backwards compatibility). It will be changed to default to `true` at some point in the future.
 
 
 ### Serial Numbers
