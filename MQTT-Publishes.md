@@ -53,9 +53,22 @@ Example for register 110:
 
 Published when we see the contents of input register X. X is known to run between 0-119 but newer inverter models may have more.
 
-Note that these are only published if the [[configuration option| Configuration#mqtt]] `mqtt.publish_individual_input` is set to `true`. This is because inputs are published quite a lot so this can get quite noisy.
+Note that these are only published if the [[configuration option| Configuration#mqtt]] `mqtt.publish_individual_input` is set to `true`. 
 
 The payload of these messages is a raw unprocessed value. This means it can be a bitwise register containing many values, or only part of a value composed up of multiple registers. It may also be an odd unit, for example a few registers are expressed as 0.1V, so 2415 = 241.5V.
+
+## `lxp/$datalog/input/X/parsed`, payload = *string* (added in v0.12)
+
+These are "parsed" equivalents of `lxp/$datalog/input/X`. They are primarily useful for getting more interesting information into Home Assistant dashboards.
+
+They only appear for certain values of `X` for now:
+
+* `0` is a string representing the current status, for example, if `input/0` is `0`, then this will be "Standby".
+* `fault_code` is a string representing the current fault code (these are derived from registers 60 and 61), for example, "E014: Bus short".
+* `warning_code` is a string representing the current warning code (these are derived from registers 62 and 63), for example, "W015: Battery reverse connection".
+
+Note that these are only published if the [[configuration option| Configuration#mqtt]] `mqtt.publish_individual_input` is set to `true`.  It is recommended to set this if you use Home Assistant to populate all the sensors properly.
+
 
 ## `lxp/$datalog/inputs/X`, payload = *JSON*
 
