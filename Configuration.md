@@ -104,7 +104,7 @@ Configuration of your MQTT broker. This is not an array; only one MQTT broker is
 * **enabled**: _boolean_; defaults to `true` if not present  
   Whether to connect to the MQTT broker. If this is `false` then lxp-bridge will not connect to MQTT.
 * **host**: _IP or host_  
-  IP of MQTT broker on your LAN.
+  IP of MQTT broker on your LAN. If using the Home Assistant "Mosquitto broker" add-on use the host `core-mosquitto`
 * **port**: _integer_; defaults to 1883 if not present  
   Port of MQTT broker on your LAN.
 * **username**: _string_; optional  
