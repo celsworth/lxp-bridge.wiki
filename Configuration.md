@@ -155,7 +155,7 @@ WIP, but probably don't use this, its not very reliable and may be removed.
 
 The scheduler was envisaged as a way to run tasks on a regular basis, but so far the only scheduled implementation is time synchronization, which sets the inverter time to the same as on the machine lxp-bridge is running.
 
-### Before v0.12
+### Before v0.13
 
 ```yaml
 scheduler:
@@ -165,9 +165,9 @@ scheduler:
     cron: "0 0 * * *"
 ```
 
-### v0.12 and later
+### v0.13 and later
 
-v0.12 has a simplification to this configuration in [#209](https://github.com/celsworth/lxp-bridge/pull/209). The old configuration will not work anymore and will be ignored.
+v0.13 has a simplification to this configuration in [#209](https://github.com/celsworth/lxp-bridge/pull/209). The old configuration will not work anymore and will be ignored.
 
 ```yaml
 scheduler:
