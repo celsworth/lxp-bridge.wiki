@@ -151,6 +151,10 @@ Configuration of your Influx database. This is not an array; only one database i
 
 ## scheduler
 
+WIP, but probably don't use this, its not very reliable and may be removed.
+
+### Before v0.12
+
 ```yaml
 scheduler:
   enabled: false
@@ -159,4 +163,17 @@ scheduler:
     cron: "0 0 * * *"
 ```
 
-WIP, but probably don't use this, its not very reliable and may be removed.
+### v0.12 and later
+
+v0.12 has a simplification to this configuration in [#209](https://github.com/celsworth/lxp-bridge/pull/209). The old configuration will not work anymore and will be ignored.
+
+```yaml
+scheduler:
+  enabled: false
+  timesync_cron: "0 0 * * *"
+```
+
+* **enabled**: _boolean_; defaults to `true` if not present  
+  Whether to start the scheduler at all.
+* **timesync_cron**: _string_   
+  A [cron](https://en.wikipedia.org/wiki/Cron) specification for when to schedule the timesync.
