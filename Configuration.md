@@ -153,6 +153,8 @@ Configuration of your Influx database. This is not an array; only one database i
 
 WIP, but probably don't use this, its not very reliable and may be removed.
 
+The scheduler was envisaged as a way to run tasks on a regular basis, but so far the only scheduled implementation is time synchronization, which sets the inverter time to the same as on the machine lxp-bridge is running.
+
 ### Before v0.12
 
 ```yaml
@@ -174,6 +176,7 @@ scheduler:
 ```
 
 * **enabled**: _boolean_; defaults to `true` if not present  
-  Whether to start the scheduler at all.
+  Whether to start the scheduler at all. If false, no scheduling will happen.
 * **timesync_cron**: _string_   
-  A [cron](https://en.wikipedia.org/wiki/Cron) specification for when to schedule the timesync.
+  A [cron](https://en.wikipedia.org/wiki/Cron) specification for when to schedule the timesync.  
+  If this line is not present, no timesyncs will be run. However timesyncs are the only thing that the scheduler currently does, so you could also set `enabled: false` for the entire scheduler.
