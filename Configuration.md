@@ -46,7 +46,7 @@ This is an array of inverters to connect to. It's an array as some people have m
 * **publish_holdings_on_connect**: _boolean_; defaults to `false` if not present (*added in v0.10*)  
   Whether to request and publish holding values to MQTT when lxp-bridge starts. This is useful for HA to be notified of the current values of registers to avoid it displaying "unknown". It is recommended to turn this on (it is only off by default to maintain backwards compatibility). It will be changed to default to `true` at some point in the future.
 * **read_timeout**: _integer_; defaults to `900` if not present (*added in v0.14*)  
-  Reconnect to the inverter after this many seconds of not receiving any packets. This can be used to detect broken connections that haven't fully disconnected properly.
+  Reconnect to the inverter after this many seconds of not receiving any packets. This can be used to detect broken connections that haven't fully disconnected properly. If this is zero, lxp-bridge will never disconnect on inactivity. It's not advisable to set this to lower than 300 or lxp-bridge will reconnect unnecessarily. 
 
 
 ### Serial Numbers
