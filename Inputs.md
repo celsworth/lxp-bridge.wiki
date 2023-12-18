@@ -4,8 +4,6 @@ Note that the units below represent the raw registers. The processed data in the
 
 The `JSON Key` column reflects the name of keys we give each register in JSON, and the various databases.
 
-Also see https://eg4electronics.com/wp-content/uploads/2023/06/EG4-18KPV-12LV-Modbus-Protocol.pdf
-
 | Register | JSON Key     | Unit | Description |
 | -        | -            | - | - |
 | 0        | status       |   | 0 = idle; see list below |
