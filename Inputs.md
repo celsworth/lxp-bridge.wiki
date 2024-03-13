@@ -44,8 +44,8 @@ The `JSON Key` column reflects the name of keys we give each register in JSON, a
 | 35       | e_eps_day    | 0.1kWh | Energy today used by EPS |
 | 36       | e_to_grid_day| 0.1kWh | Energy today exported to grid |
 | 37       | e_to_user_day| 0.1kWh | Energy today from grid |
-| 38       | v_bus_1      | V      | Bus 1 Voltage (internal) |
-| 39       | v_bus_2      | V      | Bus 2 Voltage (internal) |
+| 38       | v_bus_1      | 0.1V   | Bus 1 Voltage (internal) |
+| 39       | v_bus_2      | 0.1V   | Bus 2 Voltage (internal) |
 | 40 & 41  | e_pv_all_1   | 0.1kWh | Total energy from PV String 1 |
 | 42 & 43  | e_pv_all_2   | 0.1kWh | Total energy from PV String 2 |
 | 44 & 45  | e_pv_all_3   | 0.1kWh | Total energy from PV String 3 |
