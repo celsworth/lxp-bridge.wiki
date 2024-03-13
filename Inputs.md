@@ -37,8 +37,8 @@ The `JSON Key` column reflects the name of keys we give each register in JSON, a
 | 28       | e_pv_day_1   | 0.1kWh | Energy today from PV String 1 |
 | 29       | e_pv_day_2   | 0.1kWh | Energy today from PV String 2 |
 | 30       | e_pv_day_3   | 0.1kWh | Energy today from PV String 3 |
-| 30       | e_inv_day    | 0.1kWh | Energy today of active inverter |
-| 31       | e_rec_day    | 0.1kWh | Energy today of AC Charging |
+| 31       | e_inv_day    | 0.1kWh | Energy today of active inverter |
+| 32       | e_rec_day    | 0.1kWh | Energy today of AC Charging |
 | 33       | e_chg_day    | 0.1kWh | Energy today used for charging |
 | 34       | e_dischg_day | 0.1kWh | Energy today from battery discharging |
 | 35       | e_eps_day    | 0.1kWh | Energy today used by EPS |
