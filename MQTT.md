@@ -43,7 +43,7 @@ Registers start at 0 and can go all the way up to 200 depending on your inverter
 
 Read input register X, where X should be 0 - 119. The unprocessed contents of the register will appear in `lxp/$datalog/input/X`. Depending on which register you're reading, this may need further post-processing to make sense.
 
-If you provide a payload, it should be an integer which indicates the number of registers to read.
+If you provide a payload, it should be an integer which indicates the number of registers to read. The number of registers to read cannot be larger than 80, otherwise you will face "TranslatedData::decode packet too short" error.
 
 The full list of registers can be found in [[Inputs|Inputs]].
 
